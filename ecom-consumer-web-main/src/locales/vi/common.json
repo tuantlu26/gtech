@@ -1,0 +1,101 @@
+{
+  "app": {
+    "title": "Ứng Dụng Đặt Chỗ Siêu",
+    "description": "Giải pháp đặt chỗ tối ưu của bạn"
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "schedule": "Lịch trình",
+    "search": "Tra cứu vé",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "about": "Giới thiệu",
+    "login": "Đăng nhập",
+    "register": "Đăng ký"
+  },
+  "header": {
+    "home": "Trang chủ",
+    "schedule": "Lịch trình",
+    "search": "Tra cứu vé",
+    "promotions": "Gói món",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "login": "Đăng nhập",
+    "register": "Đăng ký"
+  },
+  "home": {
+    "hero": {
+      "title1": "ĐẶT VÉ XE",
+      "title2": "KHỞI HÀNH NGAY",
+      "subtitle": "dễ dàng, nhanh chóng, thuận tiện"
+    },
+    "form": {
+      "oneWay": "Một chiều",
+      "roundTrip": "Khứ hồi",
+      "guide": "Hướng dẫn mua vé",
+      "departure": "Điểm đi",
+      "departurePlaceholder": "Chọn",
+      "destination": "Điểm đến",
+      "destinationPlaceholder": "Bạn muốn đi đến đâu?",
+      "departureDate": "Ngày đi",
+      "returnDate": "Ngày về",
+      "numberOfTickets": "Số vé",
+      "search": "Tìm chuyến xe",
+      "selectDate": "Chọn ngày"
+    }
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "save": "Lưu",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "next": "Tiếp theo",
+    "previous": "Trước đó",
+    "submit": "Gửi",
+    "reset": "Đặt lại"
+  },
+  "booking": {
+    "title": "Đặt Chỗ",
+    "new": "Đặt Chỗ Mới",
+    "edit": "Chỉnh Sửa Đặt Chỗ",
+    "details": "Chi Tiết Đặt Chỗ",
+    "date": "Ngày",
+    "time": "Giờ",
+    "duration": "Thời gian",
+    "status": "Trạng thái",
+    "confirmed": "Đã xác nhận",
+    "pending": "Đang chờ",
+    "cancelled": "Đã hủy"
+  },
+  "form": {
+    "validation": {
+      "required": "Trường này là bắt buộc",
+      "email": "Vui lòng nhập email hợp lệ",
+      "phone": "Vui lòng nhập số điện thoại hợp lệ",
+      "date": "Vui lòng chọn ngày hợp lệ",
+      "time": "Vui lòng chọn giờ hợp lệ"
+    }
+  },
+  "language": {
+    "switch": "Chuyển Ngôn Ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  },
+  "search": {
+    "noPlacesFound": "Không tìm thấy địa điểm.",
+    "placesTitle": "Tỉnh/Thành phố",
+    "departureTrip": "Chuyến đi",
+    "returnTrip": "Chuyến về",
+    "busesCount": "xe",
+    "missingSearchInfo": "Thiếu thông tin tìm kiếm. Vui lòng thực hiện tìm kiếm mới.",
+    "newSearch": "Tìm kiếm mới",
+    "updateSearch": "Cập nhật tìm kiếm"
+  }
+}

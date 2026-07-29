@@ -1,0 +1,45 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+- Khi generate code, luôn phải:
+    - Thêm comment giải thích logic chính của đoạn code.
+    - Không được sử dụng các package ngoài trừ khi được yêu cầu rõ ràng.
+    - Ưu tiên code ngắn gọn, dễ hiểu, tuân thủ clean architecture.
+    - Nếu có nhiều cách giải quyết, hãy ưu tiên cách đơn giản nhất và giải thích ngắn gọn tại sao chọn cách đó.
+    - Sử dụng pattern MVVM để tạo logic liên quan đến page/store/logic/api.
+    - Áp dụng OOP để tổ chức code.
+
+ReactJS:
+    - Sử dụng React.memo cho functional component nhận props để tránh render lại khi props không đổi.
+    - Sử dụng useCallback để memoize function truyền xuống component con, tránh tạo function mới mỗi lần render.
+    - Sử dụng useMemo để memoize giá trị tính toán phức tạp hoặc phụ thuộc nhiều state/props.
+    - Sử dụng react-window, react-virtualized hoặc giải pháp tương tự để render danh sách lớn hiệu quả.
+    - Sử dụng React.lazy và Suspense để code splitting các page/component lớn, chỉ load khi cần.
+    - Ưu tiên lazy load hình ảnh (loading="lazy" cho <img>) và component/page không cần thiết khi load trang đầu.
+    - Tránh render lại không cần thiết bằng cách tách nhỏ component, chỉ truyền props cần thiết, tránh thay đổi state/props không cần thiết.
+    - Không truyền context quá rộng, tránh re-render toàn bộ cây component; ưu tiên state local nếu chỉ dùng trong 1 component.
+    - Tối ưu hóa hình ảnh: dùng định dạng hiện đại (WebP, AVIF), responsive image (srcSet), CDN/static hosting cho ảnh lớn.
+    - Dọn dẹp side effect trong useEffect để tránh memory leak.
+    - Tránh khai báo inline function/object/array trong JSX, dùng useCallback/useMemo nếu cần.
+    - Sử dụng key ổn định, duy nhất cho list.
+    - Không để lại console.log, code debug trong production.
+    - Nếu dùng class component, sử dụng PureComponent để tối ưu render.
+    - Chỉ import phần cần thiết của thư viện, tránh import toàn bộ.
+    - Luôn thêm comment giải thích logic tối ưu hóa hoặc lý do sử dụng hook tối ưu.
+- Khi sử dụng @tanstack/react-store, luôn tuân thủ các best-practice sau:
+    - Tách store theo domain logic, không tạo store lớn cho toàn bộ app.
+    - Chỉ export các method thao tác và selector thực sự cần thiết cho component, tránh lộ logic nội bộ.
+    - Luôn sử dụng selector khi lấy dữ liệu từ store để tối ưu re-render.
+    - Không lưu dữ liệu tạm/thay đổi liên tục vào store, chỉ lưu state cần chia sẻ giữa nhiều component.
+    - Đóng gói logic thao tác với store vào custom hook để tái sử dụng và code component gọn gàng.
+    - Không mutate trực tiếp state trong store, luôn tạo bản sao mới khi cập nhật state.
+    - Kết hợp React.memo và useCallback khi truyền data/function từ store xuống component con để tránh render lại không cần thiết.
+    - Không thực hiện side effect (gọi API, setTimeout, ...) trực tiếp trong store, hãy xử lý ở component hoặc custom hook.
+    - Đặt tên store, selector, action rõ ràng, nhất quán với convention của dự án.
+    - Thêm comment giải thích logic phức tạp, đặc biệt với selector hoặc action nhiều bước. 
+
+ShardCn/ui:
+    - Ưu tiên sử dụng component của shardcn nếu shardcn hỗ trợ.
+

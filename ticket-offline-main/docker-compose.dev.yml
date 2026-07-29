@@ -1,0 +1,30 @@
+services:
+  # Ticket Offline Frontend
+  ticket-offline:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3005:3005"
+    environment:
+      # Cấu hình API base URLs cho development
+      # Có thể sử dụng external APIs hoặc local services
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL:-https://dev.api.gtech-ecom.gone.vn/}
+      - VITE_API_BASE_BUS_URL=${VITE_API_BASE_BUS_URL:-https://dev.benxe.gtech-ecom.gone.vn/}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3005/"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - ticket-offline-network
+    stdin_open: true
+    tty: true
+
+networks:
+  ticket-offline-network:
+    driver: bridge

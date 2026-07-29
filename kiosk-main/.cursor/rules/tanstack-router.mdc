@@ -1,0 +1,75 @@
+---
+globs: src/routes/**/*,**/routeTree.gen.ts
+description: TanStack Router patterns and file-based routing guidelines
+---
+
+# TanStack Router Best Practices
+
+## File-Based Routing Structure
+Routes are defined in [src/routes/](mdc:src/routes/) following TanStack Router conventions:
+- `__root.tsx` - Root layout component
+- `index.tsx` - Index route (/)
+- `about.tsx` - About page route (/about)
+- `settings.tsx` - Settings page route (/settings)
+
+## Route Definition Patterns
+```tsx
+// Route file structure
+import { createFileRoute } from '@tanstack/react-router'
+
+// Type-safe route with validation
+export const Route = createFileRoute('/path')({
+  component: ComponentName,
+  validateSearch: (search) => ({ /* validation */ }),
+  beforeLoad: ({ context }) => { /* auth checks */ },
+  loader: ({ params }) => { /* data loading */ },
+})
+
+function ComponentName() {
+  const navigate = Route.useNavigate()
+  const params = Route.useParams()
+  const search = Route.useSearch()
+
+  return <div>Route content</div>
+}
+```
+
+## Type Safety
+- Always use typed routes with proper parameter validation
+- Leverage TypeScript integration for compile-time route checking
+- Use `validateSearch` for query parameter validation
+- Define route context types for shared data
+
+## Navigation Patterns
+```tsx
+// Programmatic navigation
+const navigate = Route.useNavigate()
+navigate({ to: '/path', search: { query: 'value' } })
+
+// Link components
+<Link to="/path" search={{ query: 'value' }}>
+  Navigate
+</Link>
+```
+
+## Data Loading
+- Use route-level loaders for page data
+- Combine with TanStack Query for caching and background updates
+- Handle loading states at the route level
+- Implement error boundaries for failed data loading
+
+## Route Guards
+- Use `beforeLoad` for authentication checks
+- Redirect unauthorized users appropriately
+- Handle loading states during authentication checks
+
+## Code Splitting
+- Each route file is automatically code-split
+- Use lazy loading for heavy components within routes
+- Keep route components lightweight, extract complex logic
+
+## Route Tree Generation
+- Never manually edit [src/routeTree.gen.ts](mdc:src/routeTree.gen.ts)
+- Regenerate after adding/removing route files
+- Use the TanStack Router CLI for automatic generation
+

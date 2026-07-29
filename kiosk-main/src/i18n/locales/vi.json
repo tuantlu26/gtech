@@ -1,0 +1,296 @@
+{
+  "navigation": {
+    "schedule": "Chọn lịch trình",
+    "ticketInfo": "Thông tin vé",
+    "payment": "Thanh toán",
+    "information": "Thông tin vé",
+    "guide": "Hướng dẫn"
+  },
+  "common": {
+    "search": "Tìm kiếm",
+    "select": "Chọn",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "next": "Tiếp theo",
+    "back": "Quay lại",
+    "submit": "Gửi",
+    "save": "Lưu",
+    "guide": "Hướng dẫn"
+  },
+  "destination": {
+    "title": "Chọn điểm đến",
+    "searchPlaceholder": "Tìm kiếm điểm đến...",
+    "an_giang": "An Giang",
+    "bac_ninh": "Bắc Ninh",
+    "ca_mau": "Cà Mau",
+    "can_tho": "Cần Thơ",
+    "cao_bang": "Cao Bằng",
+    "da_nang": "Đà Nẵng",
+    "dak_lak": "Đắk Lắk",
+    "dien_bien": "Điện Biên",
+    "dong_nai": "Đồng Nai"
+  },
+  "schedule": {
+    "selectSchedule": "Chọn lịch trình",
+    "departureTime": "Giờ khởi hành",
+    "arrivalTime": "Giờ đến",
+    "duration": "Thời gian",
+    "departureDate": "Ngày xuất phát",
+    "price": "Giá vé"
+  },
+  "customerInfo": {
+    "title": "Thông tin người đặt",
+    "customerName": "Tên người đặt",
+    "customerNamePlaceholder": "Nhập họ và tên",
+    "phoneNumber": "Số điện thoại",
+    "phoneNumberPlaceholder": "Nhập số điện thoại",
+    "email": "Email nhận thông tin",
+    "emailPlaceholder": "Nhập địa chỉ email",
+    "agreeTerms": "Tôi đồng ý với",
+    "termsAndConditions": "điều khoản và điều kiện",
+    "bookNow": "Đặt vé ngay",
+    "required": "*"
+  },
+  "ticketInfo": {
+    "title": "Thông tin vé",
+    "departureDate": "Ngày đi",
+    "quantity": "Số lượng",
+    "totalAmount": "Tổng tiền"
+  },
+  "payment": {
+    "title": "Thanh toán",
+    "paymentMethod": "Phương thức thanh toán",
+    "cardNumber": "Số thẻ",
+    "expiryDate": "Ngày hết hạn",
+    "cvv": "CVV",
+    "payNow": "Thanh toán ngay"
+  },
+  "about": {
+    "title": "Về ứng dụng Kiosk",
+    "description": "Đây là ứng dụng đa nền tảng được xây dựng bằng công nghệ web hiện đại có thể chạy trên nhiều nền tảng:",
+    "web": {
+      "title": "🌐 Web",
+      "description": "Chạy trên bất kỳ trình duyệt web hiện đại nào sử dụng máy chủ phát triển Vite."
+    },
+    "desktop": {
+      "title": "🖥️ Desktop",
+      "description": "Ứng dụng desktop đa nền tảng sử dụng Electron, được tối ưu hóa đặc biệt cho Windows."
+    },
+    "mobile": {
+      "title": "📱 Mobile",
+      "description": "Ứng dụng Android gốc sử dụng framework Capacitor."
+    },
+    "technologiesUsed": "Công nghệ sử dụng",
+    "tech": {
+      "react": "• React 19+ với TypeScript",
+      "router": "• TanStack Router để định tuyến",
+      "styling": "• TailwindCSS để tạo kiểu",
+      "bundling": "• Vite để đóng gói",
+      "desktop": "• Electron cho máy tính để bàn",
+      "mobile": "• Capacitor cho di động",
+      "i18n": "• React i18next để quốc tế hóa"
+    }
+  },
+  "dateTime": {
+    "days": {
+      "sunday": "Chủ Nhật",
+      "monday": "Thứ Hai",
+      "tuesday": "Thứ Ba",
+      "wednesday": "Thứ Tư",
+      "thursday": "Thứ Năm",
+      "friday": "Thứ Sáu",
+      "saturday": "Thứ Bảy"
+    }
+  },
+  "trip": {
+    "duration": "{{duration}} giờ",
+    "seats": "chỗ",
+    "company": "{{company}}",
+    "bookSeat": "Đặt chỗ",
+    "schedule": "Lịch trình",
+    "policy": "Chính sách",
+    "tripCount": "{{count}} chuyến",
+    "filter": "Bộ lọc"
+  },
+  "tripInfo": {
+    "title": "Thông tin chuyến đi"
+  },
+  "tripDetails": {
+    "company": "Nhà xe",
+    "route": "Tuyến đường",
+    "departureDate": "Ngày đi",
+    "licensePlate": "Biển số",
+    "vehicleType": "Loại xe",
+    "duration": "Thời gian di chuyển"
+  },
+  "trip.schedule": "Lịch trình",
+  "trip.policy": "Chính sách",
+  "trip.bookSeat": "Chọn ghế",
+  "selectTrip": "Chọn chuyến",
+  "duration": "{{count}} giờ",
+  "seats": "{{count}} chỗ",
+  "vehicle.company.hai_hanh": "Xe Hải Hạnh",
+  "vehicle.company.phuong_trang": "Xe Phương Trang",
+  "vehicle.company.mai_linh": "Xe Mai Linh",
+  "vehicle.company.thanh_buoi": "Xe Thành Bưởi",
+  "vehicle.company.hoang_long": "Xe Hoàng Long",
+  "vehicle.company.kumho": "Xe Kumho",
+  "vehicle.type.limousine": "Limousine",
+  "location.quang_phu": "Quảng Phú (Cư Mga)",
+  "location.da_nang_bus_station": "BX Trung tâm Đà Nẵng",
+  "paymentInfo": {
+    "title": "Thông tin thanh toán",
+    "qrCodeWillExpire": "Mã sẽ hết hạn vào lúc",
+    "openApp": "Mở ứng dụng ngân hàng hoặc Ví điện tử",
+    "scanQrCode": "Dùng tính năng Mở QR quét mã linh tiên",
+    "waitForConfirmation": "Chờ xác nhận",
+    "cantScanQrCode": "Không thể quét mã?",
+    "bank": "Ngân hàng",
+    "accountNumber": "Số tài khoản",
+    "accountHolder": "Chủ tài khoản",
+    "totalAmount": "Tổng tiền thanh toán",
+    "content": "Nội dung"
+  },
+  "day": {
+    "monday": "Thứ 2",
+    "tuesday": "Thứ 3",
+    "wednesday": "Thứ 4",
+    "thursday": "Thứ 5",
+    "friday": "Thứ 6",
+    "saturday": "Thứ 7",
+    "sunday": "Chủ nhật"
+  },
+  "month": {
+    "july": "Tháng 7",
+    "august": "Tháng 8"
+  },
+  "customerInfo": {
+    "title": "Thông tin hành khách",
+    "customerName": "Tên người đặt",
+    "required": "*",
+    "customerNamePlaceholder": "Nhập họ và tên",
+    "phoneNumber": "Số điện thoại",
+    "phoneNumberPlaceholder": "Nhập số điện thoại",
+    "email": "Email nhận thông tin",
+    "emailPlaceholder": "Nhập địa chỉ email",
+    "agreeTo": "Tôi đồng ý với",
+    "termsAndConditions": "điều khoản và điều kiện",
+    "of": "của",
+    "companyName": "VeXeRe",
+    "continue": "Tiếp tục"
+  },
+  "qrModal": {
+    "title": "Quét mã vé",
+    "ticket": "Vé"
+  },
+  "orderDetail": {
+    "title": "Chi tiết vé",
+    "departureDate": "Ngày xuất phát",
+    "customerInfo": "Thông tin khách",
+    "customerName": "Họ và tên",
+    "customerNameValue": "Nguyễn Văn Tùng",
+    "phoneNumber": "Số điện thoại",
+    "ticket": "Vé",
+    "seatInfo": "Chỗ ngồi phòng tư",
+    "complete": "Hoàn tất",
+    "touchToZoom": "Chạm để phóng to"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "appearance": {
+      "title": "Giao diện",
+      "darkMode": "Chế độ tối"
+    },
+    "notifications": {
+      "title": "Thông báo",
+      "enable": "Bật thông báo"
+    },
+    "data": {
+      "title": "Dữ liệu",
+      "autoSync": "Tự động đồng bộ dữ liệu"
+    },
+    "platformInfo": {
+      "title": "Thông tin nền tảng",
+      "platform": "Nền tảng",
+      "electron": "Electron",
+      "web": "Web",
+      "userAgent": "User Agent"
+    }
+  },
+  "tripCustomerInfo": {
+    "title": "Thông tin khách",
+    "name": "Họ và tên",
+    "phone": "Số điện thoại"
+  },
+  "guide": {
+    "title": "Hướng dẫn sử dụng",
+    "subtitle": "Học cách sử dụng hệ thống đặt vé xe theo từng bước",
+    "details": "Chi tiết bước thực hiện",
+    "navigation": {
+      "prevStep": "Trước",
+      "nextStep": "Tiếp",
+      "goToStep": "Đi đến bước {{step}}"
+    },
+    "tips": {
+      "title": "💡 Mẹo",
+      "step1": "Chuẩn bị sẵn giấy tờ tùy thân vì tên hành khách phải khớp với giấy tờ chính thức.",
+      "step2": "Giờ cao điểm (7-9h sáng, 17-19h chiều) có nhiều lựa chọn lịch trình nhưng có thể đắt hơn.",
+      "step3": "Kiểm tra lại số điện thoại - bạn sẽ nhận xác nhận đặt vé qua tin nhắn SMS.",
+      "step4": "Giữ an toàn xác nhận thanh toán cho đến khi nhận được vé.",
+      "step5": "Tải vé ngay lập tức và lưu bản sao phòng bị trên thiết bị của bạn."
+    },
+    "steps": {
+      "step1": {
+        "title": "Chào mừng đến với đặt vé xe",
+        "description": "Học cách đặt vé xe dễ dàng",
+        "details": [
+          "Chọn ngôn ngữ ở góc trên trái (VN hoặc EN)",
+          "Nhấn “Hướng dẫn” (góc trên phải) nếu cần xem hướng dẫn chi tiết",
+          "Nhấn vào logo ở giữa màn hình để bắt đầu",
+          "Chờ hệ thống tải và chuyển đến màn hình tiếp theo"
+        ]
+      },
+      "step2": {
+        "title": "Chọn lịch trình",
+        "description": "Chọn thời gian phù hợp cho chuyến đi",
+        "details": [
+          "Chọn ngày khởi hành trên thanh ngày phía trên",
+          "Chọn điểm đến từ danh sách hoặc tìm kiếm ở khung bên trái",
+          "Xem và chọn chuyến xe phù hợp ở khung bên phải (giờ chạy, giá, loại xe...)",
+          "Nhấn 'Đặt chỗ' để chọn số vé và nhập thông tin hành khách"
+        ]
+      },
+      "step3": {
+        "title": "Nhập thông tin hành khách",
+        "description": "Cung cấp thông tin để đặt vé",
+        "details": [
+          "Chọn số lượng vé: Nhấn nút '+' hoặc '–' để điều chỉnh số lượng vé cần mua",
+          "Nhập đầy đủ họ tên, số điện thoại, email (nếu có)",
+          "Xác nhận điều khoản: Tích chọn đồng ý với điều khoản và điều kiện",
+          "Hoàn tất đặt vé: Nhấn nút 'Đặt vé ngay' để hoàn tất việc đặt vé"
+        ]
+      },
+      "step4": {
+        "title": "Kiểm tra lại thông tin",
+        "description": "Khách hàng xem lại thông tin và thanh toán",
+        "details": [
+          "Kiểm tra thông tin chuyến đi, thông tin cá nhân đã điền từ trước",
+          "Nếu các thông tin chuyến đi và thông tin cá nhân đã đúng, hành khách quét mã QR để thanh toán",
+          "Sau đó màn hình sẽ chuyển sang màn hình thông tin vé"
+        ]
+      },
+      "step5": {
+        "title": "Vé của bạn đã đặt thành công",
+        "description": "Tải xuống và lưu vé của bạn",
+        "details": [
+          "Nếu QR không xuất, vui lòng liên hệ nhân viên hỗ trợ hoặc gọi Hotline: +84934657890.",
+          "Bạn có thể chụp lại mã QR bên dưới để sử dụng thay thế vé giấy nếu cần."
+        ]
+      }
+    }
+  },
+  "booker_information": "Thông tin người đặt",
+  "book_now": "Đặt vé ngay",
+  "chair": "Ghế",
+  "bed": "Giường nằm"
+}

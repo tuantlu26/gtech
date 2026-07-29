@@ -1,0 +1,78 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# TypeScript Manual Fix Guidelines
+
+## When Automated Tools Can't Help
+Some TypeScript errors require manual fixes because they involve logical or architectural decisions that automated tools cannot make.
+
+## Common Manual Fix Scenarios
+
+### TS1016: Required Parameter After Optional Parameter
+**Problem**: `@Req() request: any` following optional parameters
+**Solution**: Reorder parameters so required parameters come first
+
+```typescript
+// ❌ Wrong - Required parameter after optional
+async method(
+  @Query('optional') optional?: string,
+  @Req() request: any,  // Required parameter after optional
+): Promise<Type> {}
+
+// ✅ Correct - Required parameters first
+async method(
+  @Req() request: any,  // Required parameter first
+  @Query('optional') optional?: string,
+): Promise<Type> {}
+```
+
+### TS2304: Cannot Find Name
+**Problem**: Missing imports or undefined types
+**Solution**: Add proper imports or define types
+
+### TS2345: Argument Type Not Assignable
+**Problem**: Type mismatch in function calls
+**Solution**: Fix types or add type assertions
+
+## Parameter Ordering Best Practices for NestJS
+
+### Standard Parameter Order
+1. **Required decorators first**: `@Req()`, `@Res()`, `@Body()`
+2. **Path parameters**: `@Param()`
+3. **Optional query parameters**: `@Query()`
+4. **Optional body parts**: Optional `@Body()` properties
+
+### Example Controller Method Structure
+```typescript
+async controllerMethod(
+  @Req() request: any,                    // 1. Required context
+  @Param('id') id: string,               // 2. Path parameters
+  @Body() createDto: CreateDto,          // 3. Required body
+  @Query('optional') optional?: string,  // 4. Optional query
+): Promise<ResponseType> {
+  // Implementation
+}
+```
+
+## When to Use Manual vs Automated Fixes
+
+### Use Automated Tools For:
+- Import organization
+- Code formatting (spaces, semicolons, quotes)
+- Unused variable removal
+- Basic style violations
+
+### Use Manual Fixes For:
+- Parameter reordering (TS1016)
+- Type definition issues
+- Complex logic errors
+- Architecture decisions
+- Method signature changes
+
+## Process Flow for Manual Fixes
+1. **Identify the root cause** from TypeScript error message
+2. **Check if it's a design decision** (parameter order, types, etc.)
+3. **Apply the minimal fix** that resolves the issue
+4. **Run automated tools afterward** to clean up formatting

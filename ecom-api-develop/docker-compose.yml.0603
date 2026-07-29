@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: ecom-api-app-1
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.production  # Load từ .env.production
+    restart: unless-stopped
+    networks:
+      - app-network
+    # Bỏ depends_on db vì dùng external database
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  app-network:
+    driver: bridge
+
+# Bỏ phần volumes và db service

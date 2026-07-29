@@ -1,0 +1,70 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# NestJS Fleet Service Project Context
+
+## Project Overview
+This is a NestJS-based fleet management and ticket booking system with role-based access control for retailers.
+
+## Key Project Files and Structure
+
+### Core Configuration
+- [package.json](mdc:package.json) - Project dependencies and scripts
+- [tsconfig.json](mdc:tsconfig.json) - TypeScript configuration
+- [nest-cli.json](mdc:nest-cli.json) - NestJS CLI configuration
+
+### Main Application Files
+- [src/main.ts](mdc:src/main.ts) - Application entry point
+- [src/app.module.ts](mdc:src/app.module.ts) - Root application module
+
+### Entity Relationships
+- [src/employees/entities/bus-station-employee.entity.ts](mdc:src/employees/entities/bus-station-employee.entity.ts) - Employee entity with RETAILER role
+- [src/employees/entities/employee-fleet-assignment.entity.ts](mdc:src/employees/entities/employee-fleet-assignment.entity.ts) - Fleet assignment relationships
+- [src/fleet/entities/fleet.entity.ts](mdc:src/fleet/entities/fleet.entity.ts) - Fleet entity with employee assignments
+- [src/order/entities/order.entity.ts](mdc:src/order/entities/order.entity.ts) - Order entity with issuer tracking
+- [src/ticket/entities/fleet-ticket.entity.ts](mdc:src/ticket/entities/fleet-ticket.entity.ts) - Ticket entity with issuer tracking
+
+### Key Services
+- [src/employees/services/employee-fleet.service.ts](mdc:src/employees/services/employee-fleet.service.ts) - Fleet assignment management
+- [src/bus-schedule/bus-schedule.service.ts](mdc:src/bus-schedule/bus-schedule.service.ts) - Schedule search with fleet filtering
+- [src/places/places.service.ts](mdc:src/places/places.service.ts) - Places with fleet-filtered schedules
+
+### Authorization System
+- [src/auth/guards/fleet-permission.guard.ts](mdc:src/auth/guards/fleet-permission.guard.ts) - Fleet access control
+- [src/auth/decorators/fleet-access.decorator.ts](mdc:src/auth/decorators/fleet-access.decorator.ts) - Fleet access metadata
+
+### Controllers
+- [src/employees/controllers/employee-fleet.controller.ts](mdc:src/employees/controllers/employee-fleet.controller.ts) - Fleet assignment endpoints
+- [src/bus-schedule/bus-schedule.controller.ts](mdc:src/bus-schedule/bus-schedule.controller.ts) - Bus schedule search with filtering
+- [src/places/places.controller.ts](mdc:src/places/places.controller.ts) - Places with fleet filtering
+
+## Project Architecture Patterns
+
+### Role-Based Access Control
+- **ADMIN/MANAGER/OPERATOR**: Full access to all fleets
+- **RETAILER**: Limited access to assigned fleets only
+- Filtering implemented at service layer for data isolation
+
+### Fleet Assignment System
+- Many-to-many relationship between employees and fleets
+- Active/inactive assignment states
+- Audit trail with created/updated timestamps
+
+### Issuer Tracking
+- Orders and tickets track issuing employee and fleet
+- Foundation for retailer management and reporting
+
+## Common Development Patterns
+- Use `@Injectable()` for services
+- Use `@Controller()` with versioning for API endpoints
+- Use `@Auth()` decorator for authentication
+- Use `@FleetAccess()` and `FleetPermissionGuard` for fleet-restricted endpoints
+- Entity relationships use TypeORM decorators
+- DTOs for request/response validation
+
+## Testing Strategy
+- Unit tests: `*.spec.ts` files alongside source files
+- E2E tests: `test/*.e2e-spec.ts` files
+- Test database configuration in test environment

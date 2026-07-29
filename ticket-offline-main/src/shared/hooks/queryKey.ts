@@ -1,0 +1,3 @@
+export const QUERY_KEYS = {
+  BUS_SCHEDULES: "BUS_SCHEDULES",
+};

@@ -1,0 +1,62 @@
+---
+globs: *.tsx,*.jsx
+---
+
+# React Best Practices
+
+## Component Structure
+- Use functional components with hooks exclusively
+- Keep components under 200 lines - extract smaller components when needed
+- Use custom hooks to share stateful logic between components
+- Prefer composition over inheritance
+
+## Component Patterns
+```tsx
+// Prefer this structure
+interface ComponentProps {
+  data: UserData;
+  onAction: (id: string) => void;
+}
+
+export const Component: React.FC<ComponentProps> = ({ data, onAction }) => {
+  // Hooks at the top
+  const [state, setState] = useState(false);
+
+  // Event handlers
+  const handleClick = useCallback(() => {
+    onAction(data.id);
+  }, [onAction, data.id]);
+
+  // Early returns for conditional rendering
+  if (!data) return null;
+
+  return (
+    <div className="component-container">
+      {/* JSX content */}
+    </div>
+  );
+};
+```
+
+## Hooks Guidelines
+- Use `useCallback` for event handlers passed to child components
+- Use `useMemo` for expensive calculations
+- Extract complex logic into custom hooks
+- Follow hooks rules: only call at top level, only in React functions
+
+## State Management
+- Use local state for component-specific data
+- Use TanStack Query for server state
+- Consider React Context for deeply nested prop drilling
+- Avoid global state when local state suffices
+
+## Performance
+- Use `React.memo()` for expensive components that re-render frequently
+- Optimize context providers to prevent unnecessary re-renders
+- Use lazy loading with `React.lazy()` for route-level code splitting
+
+## Error Handling
+- Use Error Boundaries for graceful error handling
+- Implement loading and error states for async operations
+- Use Suspense boundaries for data fetching components
+

@@ -1,0 +1,255 @@
+services:
+  # Fleet Management Service
+  fleet-service:
+    build:
+      context: ../fleet-service
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3001:3001'
+      - '9229:9229' # Debug port for fleet-service
+    environment:
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_USE_SSL=false
+      - MINIO_BUCKET_NAME=fleet-storage
+      - MINIO_PUBLIC_ENDPOINT=http://localhost:9000
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=fleet_management_db
+      - DATABASE_LOGGING=true
+      - JWT_SECRET=your-secret-key
+      - JWT_EXPIRES_IN=24h
+      - NODE_ENV=development
+      - EXTERNAL_BUS_API_BASE_URL=http://fleet-service:3001
+      - EXTERNAL_BUS_API_KEY=xxx
+      - EXTERNAL_BUS_API_TIMEOUT=15000
+      - EXTERNAL_BUS_API_RETRIES=3
+    volumes:
+      - ../fleet-service:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3001/api/v1/health']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # Sieu Booking API Service
+  sieu-booking-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3000:3000'
+      - '9230:9229' # Debug port for sieu-booking-api (different port to avoid conflicts)
+    environment:
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=sieu_booking_db
+      - DATABASE_LOGGING=true
+      - JWT_SECRET=your-secret-key
+      - JWT_EXPIRES_IN=24h
+      - NODE_ENV=development
+      - FLEET_SERVICE_URL=http://fleet-service:3001
+      - FLEET_SERVICE_API_KEY=xxx
+      - PORT=3000
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      fleet-service:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000/']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # G-One CMS Frontend
+  g-one-cms:
+    build:
+      context: ../g-one-cms
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3002:3002'
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3000
+    volumes:
+      - ../g-one-cms:/app
+      - /app/node_modules
+    depends_on:
+      - sieu-booking-api
+      - fleet-service
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3002/']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # Bus Station CMS Frontend
+  bus-station-cms:
+    build:
+      context: ../bus-station-cms
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3003:3003'
+    environment:
+      - VITE_API_URL=http://localhost:3000
+      - VITE_FLEET_API_URL=http://localhost:3001
+    volumes:
+      - ../bus-station-cms:/app
+      - /app/node_modules
+    depends_on:
+      - sieu-booking-api
+      - fleet-service
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3003/']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # Sieu Booking App Frontend
+  sieu-booking-app:
+    build:
+      context: ../sieu-booking-app
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3004:3004'
+    environment:
+      - VITE_API_URL=http://localhost:3000
+      - VITE_FLEET_API_URL=http://localhost:3001
+    volumes:
+      - ../sieu-booking-app:/app
+      - /app/node_modules
+    depends_on:
+      - sieu-booking-api
+      - fleet-service
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3004/']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # Ticket Offline Frontend
+  ticket-offline:
+    build:
+      context: ../ticket-offline
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3005:3005'
+    environment:
+      # Sử dụng local services thay vì external APIs
+      - VITE_API_BASE_URL=http://localhost:3000
+      - VITE_API_BASE_BUS_URL=http://localhost:3001
+    volumes:
+      - ../ticket-offline:/app
+      - /app/node_modules
+    depends_on:
+      - sieu-booking-api
+      - fleet-service
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3005/']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - app-network
+    stdin_open: true
+    tty: true
+
+  # PostgreSQL Database (shared by both services)
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  # MinIO for Fleet Service file storage
+  minio:
+    image: minio/minio:latest
+    ports:
+      - '9000:9000' # MinIO API
+      - '9001:9001' # MinIO Console
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - app-network
+
+  # Optional: Redis for caching (uncomment if needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - '6379:6379'
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - app-network
+
+volumes:
+  postgres-data:
+  minio-data:
+  # redis-data: # Uncomment if using Redis
+
+networks:
+  app-network:
+    driver: bridge

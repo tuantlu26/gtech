@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  fleet-service:
+    build: ./fleet-service
+    ports:
+      - '3001:3001'
+    environment:
+      - DATABASE_URL=postgresql://user:pass@db:5432/fleet_db
+      - PORT=3001
+
+  booking-api:
+    build: ./sieu-booking-api
+    ports:
+      - '3000:3000'
+    environment:
+      - DATABASE_URL=postgresql://user:pass@db:5432/booking_db
+      - FLEET_SERVICE_URL=http://fleet-service:3001
+      - PORT=3000
+    depends_on:
+      - fleet-service
+
+networks:
+  app-network:
+    driver: bridge

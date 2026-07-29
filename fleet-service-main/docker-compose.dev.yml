@@ -1,0 +1,102 @@
+services:
+  fleet-management-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3001:3001'
+      - '9229:9229' # Debug port
+    environment:
+      - MINIO_ENDPOINT=minio
+      - MINIO_PORT=9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_USE_SSL=false
+      - MINIO_BUCKET_NAME=fleet-storage
+      - MINIO_PUBLIC_ENDPOINT=http://localhost:9000
+      - DATABASE_HOST=fleet-postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=fleet_management_db
+      - DATABASE_LOGGING=true
+      - JWT_SECRET=your-secret-key
+      - JWT_EXPIRES_IN=24h
+      - NODE_ENV=development
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - hls-data:/app/public/hls # Volume for HLS streaming files (camera streaming)
+    depends_on:
+      fleet-postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3001/api/v1/health']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - fleet-network
+    stdin_open: true
+    tty: true
+
+  fleet-postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=fleet_management_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - fleet-postgres-data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - '5433:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fleet-network
+
+  minio:
+    image: minio/minio:latest
+    ports:
+      - '9000:9000' # MinIO API
+      - '9001:9001' # MinIO Console
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - fleet-network
+
+  # Optional: Redis for caching (uncomment if needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - '6379:6379'
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - fleet-network
+
+volumes:
+  fleet-postgres-data:
+  minio-data:
+  hls-data: # Volume for HLS streaming files
+  # redis-data: # Uncomment if using Redis
+
+networks:
+  fleet-network:
+    driver: bridge

@@ -1,0 +1,348 @@
+/* Google Fonts Mulish with Vietnamese support */
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;700;800;900&subset=vietnamese&display=swap');
+
+/* Disable zoom and touch gestures */
+* {
+  /* Prevent zoom on mobile devices */
+  touch-action: manipulation;
+  /* Prevent text selection that can interfere with zoom */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* Prevent zoom on double tap */
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Allow text selection for input fields and text areas */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Prevent zoom on iOS Safari */
+@supports (-webkit-touch-callout: none) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px !important;
+    -webkit-appearance: none;
+  }
+}
+
+/* Disable pinch zoom */
+html {
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+:root {
+  font-family: "Mulish", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Windows-specific font smoothing */
+  text-rendering: geometricPrecision;
+  -webkit-text-stroke: 0.01em transparent;
+  text-shadow: rgba(0, 0, 0, 0.01) 0 0 1px;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  /* Enhanced font rendering for all platforms */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Prevent zoom gestures */
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  /* Prevent overscroll/bounce effects */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Windows-specific improvements */
+@media screen and (-ms-high-contrast: none) {
+  body {
+    text-rendering: geometricPrecision;
+  }
+}
+
+/* Force custom button styling on Windows */
+button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+/* Windows-specific platform enhancements */
+.platform-windows,
+.windows-enhanced {
+  /* Enhanced font rendering for Windows */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  /* Ensure buttons keep their custom styling on Windows */
+  button {
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Navigation button colors */
+  button.bg-white {
+    background-color: white !important;
+    border: none !important;
+  }
+
+  button[class*="text-blue"] {
+    color: #2563eb !important;
+  }
+
+    /* Force primary button colors on Windows */
+  button[class*="bg-blue"] {
+    background-color: rgb(37 99 235) !important; /* blue-600 */
+    color: white !important;
+  }
+
+  button[class*="bg-blue"]:hover {
+    background-color: rgb(29 78 216) !important; /* blue-700 */
+  }
+
+  /* Force specific blue color variants */
+  button.bg-blue-500 {
+    background-color: rgb(59 130 246) !important; /* blue-500 */
+    color: white !important;
+  }
+
+  button.bg-green-500 {
+    background-color: rgb(34 197 94) !important; /* green-500 */
+    color: white !important;
+  }
+
+  /* Force custom hex background colors */
+  button[class*="bg-[#2D5BFF]"] {
+    background-color: #2D5BFF !important;
+    color: white !important;
+  }
+}
+
+/* Additional Windows-specific text rendering */
+.platform-windows * {
+  text-rendering: geometricPrecision;
+  -webkit-text-stroke: 0.01em transparent;
+}
+
+/* CSS-only Windows detection and fixes */
+/* This targets Windows browsers specifically */
+@media screen and (-ms-high-contrast: active), screen and (-ms-high-contrast: none) {
+  /* IE11 and Edge Legacy */
+  body {
+    -ms-text-size-adjust: 100%;
+    text-rendering: geometricPrecision;
+  }
+
+  button {
+    background-image: none !important;
+    border: none !important;
+  }
+
+  /* Force step indicator colors on older Windows browsers */
+  button[class*="bg-blue"] {
+    background-color: #3b82f6 !important;
+    color: white !important;
+  }
+
+  button[class*="bg-green"] {
+    background-color: #22c55e !important;
+    color: white !important;
+  }
+}
+
+/* Modern Windows browsers */
+@supports (-webkit-appearance: none) and (not (-webkit-touch-callout: none)) {
+  /* Likely Windows Chrome/Edge */
+  body {
+    -webkit-text-stroke: 0.01em transparent;
+    text-shadow: rgba(0, 0, 0, 0.01) 0 0 1px;
+  }
+
+    /* Force blue buttons on Windows */
+  [class*="bg-blue-6"] {
+    background-color: #2563eb !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1) !important;
+  }
+
+  [class*="bg-blue-6"]:hover {
+    background-color: #1d4ed8 !important;
+  }
+
+  /* Force blue-500 and other blue variants on Windows */
+  [class*="bg-blue-5"] {
+    background-color: #3b82f6 !important; /* blue-500 */
+    color: white !important;
+    border: none !important;
+  }
+
+  [class*="bg-green-5"] {
+    background-color: #22c55e !important; /* green-500 */
+    color: white !important;
+    border: none !important;
+  }
+}
+
+/* Additional Windows-specific button fixes */
+@media screen and (min-resolution: 96dpi) and (max-resolution: 192dpi) {
+  /* Common Windows DPI range */
+  button[class*="primary"] {
+    background-color: #2563eb !important;
+    color: white !important;
+    text-shadow: none !important;
+    background-image: none !important;
+    appearance: none !important;
+  }
+
+  /* Step Indicator specific fixes */
+  button.bg-blue-500 {
+    background-color: #3b82f6 !important; /* blue-500 */
+    color: white !important;
+  }
+
+  button.bg-green-500 {
+    background-color: #22c55e !important; /* green-500 */
+    color: white !important;
+  }
+
+  /* Progress bar colors */
+  .bg-green-500 {
+    background-color: #22c55e !important; /* green-500 */
+  }
+  /* Navigation button fixes */
+  button.bg-white {
+    background-color: white !important;
+  }
+
+  button.text-blue-600 {
+    color: #2563eb !important;
+  }
+
+  /* Force blue buttons regardless of variant */
+  button[class*="bg-blue"] {
+    background-color: #3b82f6 !important;
+    color: white !important;
+  }
+
+  /* Force custom blue hex colors */
+  button[class*="bg-[#2D5BFF]"] {
+    background-color: #2D5BFF !important;
+    color: white !important;
+  }
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3264f9;
+  border-radius: 2px;
+  height: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a56d4;
+}
+
+/* Firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3264f9 transparent;
+}
+
+/* Hide scrollbar utility class */
+.scrollbar-hide {
+  /* Hide scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+    cursor: pointer;
+  }
+}

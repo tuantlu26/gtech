@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy URL Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, button {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            max-width: 400px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            border-left: 4px solid #007bff;
+        }
+        .url-output {
+            word-break: break-all;
+            background: #e9ecef;
+            padding: 8px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin: 5px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Proxy URL Test Tool</h1>
+
+        <div class="info">
+            <h4>📖 What This Tool Does</h4>
+            <p>This tool simulates how the camera streaming system generates proxy URLs.
+            It helps you verify that your camera details will produce the correct proxy URL format.</p>
+        </div>
+
+        <div class="card">
+            <h3>Camera Configuration</h3>
+
+            <div class="form-group">
+                <label for="proxyBase">Proxy Base URL:</label>
+                <input type="text" id="proxyBase" value="https://iparking-proxy-tang-2.ngrok.app" placeholder="https://your-proxy.ngrok.app">
+                <small style="color: #666;">This should match your CAMERA_PROXY_BASE_URL environment variable</small>
+            </div>
+
+            <div class="form-group">
+                <label for="cameraIp">Camera IP:</label>
+                <input type="text" id="cameraIp" value="192.168.1.100" placeholder="192.168.1.100">
+            </div>
+
+            <div class="form-group">
+                <label for="cameraPort">Camera Port:</label>
+                <input type="number" id="cameraPort" value="554" placeholder="554">
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" value="admin" placeholder="admin">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="text" id="password" value="password123" placeholder="password123">
+            </div>
+
+            <div class="form-group">
+                <label for="rtspPath">RTSP Path:</label>
+                <input type="text" id="rtspPath" value="/stream" placeholder="/stream">
+            </div>
+
+            <button onclick="generateUrls()">Generate URLs</button>
+            <button onclick="testProxyUrl()" style="background-color: #28a745;">Test Proxy Connection</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function generateUrls() {
+            const proxyBase = document.getElementById('proxyBase').value;
+            const ip = document.getElementById('cameraIp').value;
+            const port = document.getElementById('cameraPort').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const path = document.getElementById('rtspPath').value;
+
+            // Generate RTSP URLs (same as camera entity methods)
+            const encodedPassword = encodeURIComponent(password);
+            const rtspUrl = `rtsp://${username}:${encodedPassword}@${ip}:${port}${path}`;
+            const rawRtspUrl = `rtsp://${username}:${password}@${ip}:${port}${path}`;
+
+            // Generate Proxy URL (same as camera.getProxyUrl())
+            const encodedRtspUrl = encodeURIComponent(rawRtspUrl);
+            const proxyUrl = `${proxyBase}/stream?rtsp=${encodedRtspUrl}&port=${port}`;
+
+            // Display results
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div class="card">
+                    <h3>🔗 Generated URLs</h3>
+
+                    <div class="result">
+                        <h4>📹 RTSP URL (URL Encoded)</h4>
+                        <div class="url-output">${rtspUrl}</div>
+                        <small>RTSP URL with password properly encoded for direct connections</small>
+                    </div>
+
+                    <div class="result">
+                        <h4>📹 Raw RTSP URL</h4>
+                        <div class="url-output">${rawRtspUrl}</div>
+                        <small>Raw RTSP URL without password encoding (used for proxy)</small>
+                    </div>
+
+                    <div class="result">
+                        <h4>🌐 Proxy URL</h4>
+                        <div class="url-output">${proxyUrl}</div>
+                        <small>This is what FFmpeg will use to connect through your proxy</small>
+                    </div>
+
+                    <div class="result">
+                        <h4>🔍 URL Components</h4>
+                        <ul>
+                            <li><strong>Proxy Base:</strong> ${proxyBase}</li>
+                            <li><strong>Raw RTSP (before encoding):</strong> ${rawRtspUrl}</li>
+                            <li><strong>Encoded RTSP (after encoding):</strong> ${encodedRtspUrl}</li>
+                            <li><strong>Port Parameter:</strong> ${port}</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function testProxyUrl() {
+            const proxyBase = document.getElementById('proxyBase').value;
+
+            try {
+                // Test if the proxy base URL is reachable
+                const response = await fetch(proxyBase, {
+                    method: 'HEAD',
+                    mode: 'no-cors' // This might help with CORS issues
+                });
+
+                showTestResult('✅ Proxy Base URL Test', `${proxyBase} appears to be reachable`, 'success');
+            } catch (error) {
+                showTestResult('⚠️ Proxy Base URL Test',
+                    `Could not reach ${proxyBase}. This might be due to CORS restrictions, but the proxy may still work for server-side connections.`, 'warning');
+            }
+        }
+
+        function showTestResult(title, message, type) {
+            const resultsDiv = document.getElementById('results');
+            const color = type === 'success' ? '#28a745' : type === 'warning' ? '#ffc107' : '#dc3545';
+
+            resultsDiv.innerHTML += `
+                <div class="card">
+                    <h4 style="color: ${color};">${title}</h4>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        // Generate URLs on page load with default values
+        window.addEventListener('load', generateUrls);
+    </script>
+</body>
+</html>

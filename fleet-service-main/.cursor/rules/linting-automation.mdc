@@ -1,0 +1,64 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Linting and Code Formatting Automation Rule
+
+## Overview
+When encountering linting errors, TypeScript errors, or code formatting issues, use automated tools instead of manual fixes.
+
+## Automated Linting Strategy
+
+### Primary Commands
+1. **ESLint Auto-fix**: Use `npx eslint --fix <file-path>` for JavaScript/TypeScript linting issues
+2. **Prettier Formatting**: Use `npx prettier --write <file-path>` for code formatting
+3. **Combined Fix**: Use `npm run lint:fix` if available in package.json scripts
+
+### When to Use Automation
+- TypeScript compilation errors (TS1016, TS2304, etc.)
+- ESLint rule violations
+- Prettier formatting issues
+- Import organization problems
+- Missing semicolons, trailing commas, spacing issues
+
+### Process Flow
+1. **Identify the problematic file** from error messages
+2. **Run automated tools** using terminal commands
+3. **Verify the fix** by checking if errors are resolved
+4. **Only manually intervene** if automation fails or creates conflicts
+
+### Example Commands
+```bash
+# Fix single file
+npx eslint --fix src/places/places.controller.ts
+npx prettier --write src/places/places.controller.ts
+
+# Fix multiple files
+npx eslint --fix "src/**/*.ts"
+npx prettier --write "src/**/*.ts"
+
+# Project-wide fixes
+npm run lint:fix
+npm run format
+```
+
+### Manual Fix Guidelines
+- **Avoid manual fixes** for formatting issues (spacing, commas, quotes)
+- **Avoid manual fixes** for import organization
+- **Use manual fixes only** for:
+  - Complex TypeScript type issues
+  - Architecture/design changes
+  - Logic errors that tools can't fix
+
+### Error Pattern Recognition
+- **TS1016**: Parameter ordering issues → Use ESLint autofix
+- **Missing semicolons**: → Use Prettier
+- **Import organization**: → Use ESLint autofix
+- **Spacing/indentation**: → Use Prettier
+
+## Implementation Note
+Always prefer `run_terminal_cmd` tool with automated linting commands over manual `search_replace` operations for style and formatting issues.
+
+## Development Environment
+All linting and testing should be done in the Docker development environment using `npm run docker:dev`. Ensure containers are running before executing lint commands.

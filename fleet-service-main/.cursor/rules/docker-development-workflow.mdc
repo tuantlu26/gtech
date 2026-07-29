@@ -1,0 +1,87 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Docker Development Workflow
+
+## Primary Development Command
+**ALWAYS use Docker for development server**: `npm run docker:dev`
+
+## Why Docker Development?
+- Consistent environment across all developers
+- Database and dependencies automatically configured
+- Matches production environment closely
+- Eliminates "works on my machine" issues
+- Proper networking between services
+
+## Docker Development Commands
+
+### Start Development Environment
+```bash
+npm run docker:dev
+# Equivalent to: docker-compose -f docker-compose.dev.yml up --build
+```
+
+### Stop Development Environment
+```bash
+npm run docker:dev:down
+# Equivalent to: docker-compose -f docker-compose.dev.yml down
+```
+
+### View Logs
+```bash
+npm run docker:dev:logs
+# Equivalent to: docker-compose -f docker-compose.dev.yml logs -f
+```
+
+### Rebuild and Restart (Clean State)
+```bash
+npm run docker:dev:rebuild
+# Equivalent to: docker-compose -f docker-compose.dev.yml up --build --force-recreate
+```
+
+## Development Workflow
+
+### Initial Setup
+1. **Start containers**: `npm run docker:dev`
+2. **Wait for services** to be ready (database, app)
+3. **Check logs** if needed: `npm run docker:dev:logs`
+
+### Daily Development
+1. **Code changes** are automatically reloaded via volume mounts
+2. **Database persists** between container restarts
+3. **Use logs** to debug: `npm run docker:dev:logs`
+
+### When to Rebuild
+- **Dependencies changed** (package.json, package-lock.json)
+- **Docker configuration changed** ([docker-compose.dev.yml](mdc:docker-compose.dev.yml))
+- **Dockerfile changes** ([Dockerfile.dev](mdc:Dockerfile.dev))
+- **Environment issues**: Use `npm run docker:dev:rebuild`
+
+## Key Configuration Files
+- [docker-compose.dev.yml](mdc:docker-compose.dev.yml) - Development services configuration
+- [Dockerfile.dev](mdc:Dockerfile.dev) - Development container definition
+- [env.dev](mdc:env.dev) - Development environment variables
+
+## Never Use These Commands for Development
+- ❌ `npm run start:dev` - Missing database and services
+- ❌ `npm run start` - Production mode
+- ❌ `nest start --watch` - Direct NestJS commands
+
+## Testing in Docker Environment
+- **Unit tests**: Run inside the container or use test-specific commands
+- **E2E tests**: Ensure they use the Docker database
+- **Database seeding**: `npm run seed` (if supported in container)
+
+## Troubleshooting
+- **Port conflicts**: Check if ports 3000, 5432 are available
+- **Database connection**: Verify database container is healthy
+- **File changes not reflecting**: Check volume mounts in docker-compose.dev.yml
+- **Clean slate needed**: Use `npm run docker:dev:rebuild`
+
+## Integration with Fleet System Testing
+- **Database migrations** run automatically on container start
+- **Fleet assignment features** require database
+- **Authentication testing** needs proper service setup
+- **All new retailer features** depend on full Docker environment

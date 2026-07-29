@@ -1,0 +1,109 @@
+---
+alwaysApply: true
+---
+
+# SOLID Principles & Clean Code
+
+## Single Responsibility Principle (SRP)
+- Each component, function, and class should have one reason to change
+- Separate data fetching, business logic, and presentation concerns
+- Extract reusable logic into custom hooks or utility functions
+
+```tsx
+// Bad: Component doing too much
+const UserProfile = () => {
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(false)
+
+  const fetchUser = async () => { /* fetch logic */ }
+  const validateEmail = (email) => { /* validation */ }
+  const formatDate = (date) => { /* formatting */ }
+
+  return <div>{/* complex UI */}</div>
+}
+
+// Good: Separated concerns
+const useUser = (id) => { /* data fetching */ }
+const useEmailValidation = () => { /* validation logic */ }
+const formatDate = (date) => { /* utility function */ }
+const UserProfile = () => { /* presentation only */ }
+```
+
+## Open/Closed Principle (OCP)
+- Components should be open for extension but closed for modification
+- Use composition and props for component customization
+- Leverage TypeScript generics for reusable components
+
+```tsx
+// Extensible component pattern
+interface BaseButtonProps {
+  variant?: 'primary' | 'secondary' | 'danger'
+  size?: 'sm' | 'md' | 'lg'
+  children: React.ReactNode
+}
+
+const Button = <T extends BaseButtonProps>(props: T) => {
+  // Implementation that can be extended
+}
+```
+
+## Liskov Substitution Principle (LSP)
+- Derived components should be substitutable for their base components
+- Maintain consistent interfaces and behavior
+- Honor the contract established by parent components
+
+## Interface Segregation Principle (ISP)
+- Create small, focused interfaces rather than large ones
+- Components should not depend on interfaces they don't use
+- Use composition to combine multiple focused interfaces
+
+```tsx
+// Good: Focused interfaces
+interface Clickable {
+  onClick: () => void
+}
+
+interface Themeable {
+  theme: 'light' | 'dark'
+}
+
+interface LoadingState {
+  isLoading: boolean
+}
+
+// Compose as needed
+type ButtonProps = Clickable & Themeable & { children: React.ReactNode }
+```
+
+## Dependency Inversion Principle (DIP)
+- Depend on abstractions, not concrete implementations
+- Use dependency injection through props and context
+- Abstract external dependencies (APIs, storage, etc.)
+
+```tsx
+// Good: Injected dependencies
+interface ApiClient {
+  get<T>(url: string): Promise<T>
+  post<T>(url: string, data: unknown): Promise<T>
+}
+
+const UserService = (apiClient: ApiClient) => ({
+  getUser: (id: string) => apiClient.get(`/users/${id}`),
+  updateUser: (user: User) => apiClient.post('/users', user),
+})
+```
+
+## Clean Code Principles
+- **Meaningful Names**: Use descriptive, searchable names
+- **Small Functions**: Keep functions under 20 lines when possible
+- **Avoid Deep Nesting**: Use early returns and guard clauses
+- **Comment Why, Not What**: Code should be self-documenting
+- **Error Handling**: Don't ignore errors, handle them explicitly
+- **Avoid Magic Numbers**: Use named constants
+- **Pure Functions**: Prefer pure functions without side effects
+
+## Code Organization
+- Group related functionality together
+- Use barrel exports (index.ts files) for clean imports
+- Follow consistent file and folder naming conventions
+- Keep the dependency graph acyclic

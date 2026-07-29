@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Ứng Dụng Đặt Chỗ Siêu",
+    "description": "Giải pháp đặt chỗ tối ưu của bạn"
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "schedule": "Lịch trình",
+    "search": "Tra cứu vé",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "about": "Giới thiệu",
+    "login": "Đăng nhập",
+    "register": "Đăng ký"
+  },
+  "header": {
+    "home": "Trang chủ",
+    "schedule": "Lịch trình",
+    "search": "Tra cứu vé",
+    "promotions": "Gói món",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "login": "Đăng nhập",
+    "register": "Đăng ký"
+  },
+  "home": {
+    "hero": {
+      "title1": "ĐẶT VÉ XE",
+      "title2": "KHỞI HÀNH NGAY",
+      "subtitle": "dễ dàng, nhanh chóng, thuận tiện"
+    },
+    "form": {
+      "oneWay": "Một chiều",
+      "roundTrip": "Khứ hồi",
+      "guide": "Hướng dẫn mua vé",
+      "departure": "Điểm đi",
+      "departurePlaceholder": "Chọn",
+      "destination": "Điểm đến",
+      "destinationPlaceholder": "Chọn",
+      "departureDate": "Ngày đi",
+      "returnDate": "Ngày về",
+      "numberOfTickets": "Số vé",
+      "search": "Tìm chuyến xe",
+      "selectDate": "Chọn ngày",
+      "selectedAsDestination": "Đã chọn làm điểm đến",
+      "selectedAsDeparture": "Đã chọn làm điểm đi"
+    },
+    "promotions": "Khuyến mãi",
+    "news": "Tin tức"
+  },
+  "bus": {
+    "schedule": "Lịch trình",
+    "policy": "Chính sách",
+    "selectTrip": "Chọn chuyến",
+    "selected": "Đã chọn",
+    "availableSeats": "chỗ trống",
+    "remainingTickets": "vé còn lại",
+    "emptySeats": "chỗ trống",
+    "sleeperBus": "Giường nằm",
+    "scheduleWarning": "Thời gian các mốc lịch trình là thời gian dự kiến. Lịch trình này có thể thay đổi tuỳ vào tình hình thực tế xuất bến sớm hay trễ.",
+    "policyNotAvailable": "Chính sách không có sẵn.",
+    "durationUnknown": "Không xác định",
+    "noTripsFound": "Không tìm thấy chuyến xe nào phù hợp với tiêu chí tìm kiếm của bạn.",
+    "invalidLocation": "Địa điểm không hợp lệ",
+    "amenities": {
+      "schedule": "Lịch trình",
+      "transfer": "Trung chuyển",
+      "policy": "Chính sách"
+    }
+  },
+  "search": {
+    "noPlacesFound": "Không tìm thấy địa điểm.",
+    "placesTitle": "Tỉnh/Thành phố",
+    "departureTrip": "Chuyến đi",
+    "returnTrip": "Chuyến về",
+    "busesCount": "xe",
+    "missingSearchInfo": "Thiếu thông tin tìm kiếm. Vui lòng thực hiện tìm kiếm mới.",
+    "newSearch": "Tìm kiếm mới",
+    "updateSearch": "Cập nhật tìm kiếm"
+  },
+  "filters": {
+    "departureTime": "Giờ đi",
+    "searchFilters": "Bộ lọc tìm kiếm",
+    "sortLabel": "Sắp xếp",
+    "busType": "Loại xe",
+    "sort": {
+      "default": "Mặc định",
+      "earliest": "Giờ đi sớm nhất",
+      "latest": "Giờ đi muộn nhất",
+      "cheapest": "Giá tăng dần",
+      "most_expensive": "Giá giảm dần"
+    }
+  },
+  "time": {
+    "hoursAgo": "giờ trước",
+    "daysAgo": "ngày trước",
+    "weeksAgo": "tuần trước"
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "searchingBuses": "Đang tìm kiếm chuyến xe...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "done": "Xong",
+    "save": "Lưu",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "sort": "Sắp xếp",
+    "next": "Tiếp theo",
+    "previous": "Trước đó",
+    "submit": "Gửi",
+    "reset": "Đặt lại"
+  },
+  "booking": {
+    "title": "Đặt Chỗ",
+    "new": "Đặt Chỗ Mới",
+    "edit": "Chỉnh Sửa Đặt Chỗ",
+    "details": "Chi Tiết Đặt Chỗ",
+    "date": "Ngày",
+    "time": "Giờ",
+    "duration": "Thời gian",
+    "status": "Trạng thái",
+    "confirmed": "Đã xác nhận",
+    "pending": "Đang chờ",
+    "cancelled": "Đã hủy"
+  },
+  "form": {
+    "validation": {
+      "required": "Trường này là bắt buộc",
+      "email": "Vui lòng nhập email hợp lệ",
+      "phone": "Vui lòng nhập số điện thoại hợp lệ",
+      "date": "Vui lòng chọn ngày hợp lệ",
+      "time": "Vui lòng chọn giờ hợp lệ",
+      "selectDeparture": "Vui lòng chọn điểm đi",
+      "selectDestination": "Vui lòng chọn điểm đến",
+      "selectDepartureDate": "Vui lòng chọn ngày đi",
+      "selectReturnDate": "Vui lòng chọn ngày về",
+      "enterTickets": "Vui lòng nhập số vé",
+      "ticketsGreaterThanZero": "Số vé > 0",
+      "enterTicketNumber": "Nhập số vé",
+      "departureDatePast": "Ngày đi không thể là ngày trong quá khứ",
+      "returnDateAfterDeparture": "Ngày về phải sau ngày đi"
+    }
+  },
+  "language": {
+    "switch": "Chuyển Ngôn Ngữ",
+    "english": "English",
+    "vietnamese": "Tiếng Việt"
+  }
+}

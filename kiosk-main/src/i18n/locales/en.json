@@ -1,0 +1,284 @@
+{
+  "navigation": {
+    "schedule": "Choose Schedule",
+    "ticketInfo": "Ticket Information",
+    "payment": "Payment",
+    "information": "Information",
+    "guide": "Guide"
+  },
+  "common": {
+    "search": "Search",
+    "select": "Select",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit",
+    "save": "Save",
+    "guide": "Guide"
+  },
+  "destination": {
+    "title": "Select Destination",
+    "searchPlaceholder": "Search for a destination...",
+    "an_giang": "An Giang",
+    "bac_ninh": "Bac Ninh",
+    "ca_mau": "Ca Mau",
+    "can_tho": "Can Tho",
+    "cao_bang": "Cao Bang",
+    "da_nang": "Da Nang",
+    "dak_lak": "Dak Lak",
+    "dien_bien": "Dien Bien",
+    "dong_nai": "Dong Nai"
+  },
+  "schedule": {
+    "selectSchedule": "Select Schedule",
+    "departureTime": "Departure Time",
+    "arrivalTime": "Arrival Time",
+    "duration": "Duration",
+    "departureDate": "Departure Date",
+    "price": "Price"
+  },
+  "customerInfo": {
+    "title": "Customer Information",
+    "customerName": "Passenger Name",
+    "required": "*",
+    "customerNamePlaceholder": "Enter full name",
+    "phoneNumber": "Phone Number",
+    "phoneNumberPlaceholder": "Enter phone number",
+    "email": "Email",
+    "emailPlaceholder": "Enter email",
+    "agreeTo": "I agree to the",
+    "termsAndConditions": "terms and conditions",
+    "of": "of",
+    "companyName": "VeXeRe",
+    "continue": "Continue"
+  },
+  "ticketInfo": {
+    "title": "Ticket Information",
+    "departureDate": "Departure Date",
+    "quantity": "Quantity",
+    "totalAmount": "Total Amount"
+  },
+  "payment": {
+    "title": "Payment",
+    "paymentMethod": "Payment Method",
+    "cardNumber": "Card Number",
+    "expiryDate": "Expiry Date",
+    "cvv": "CVV",
+    "payNow": "Pay Now"
+  },
+  "about": {
+    "title": "About Kiosk App",
+    "description": "This is a multi-platform application built with modern web technologies that can run on multiple platforms:",
+    "web": {
+      "title": "🌐 Web",
+      "description": "Runs in any modern web browser using Vite development server."
+    },
+    "desktop": {
+      "title": "🖥️ Desktop",
+      "description": "Cross-platform desktop app using Electron, specifically optimized for Windows."
+    },
+    "mobile": {
+      "title": "📱 Mobile",
+      "description": "Native Android app using Capacitor framework."
+    },
+    "technologiesUsed": "Technologies Used",
+    "tech": {
+      "react": "• React 19+ with TypeScript",
+      "router": "• TanStack Router for routing",
+      "styling": "• TailwindCSS for styling",
+      "bundling": "• Vite for bundling",
+      "desktop": "• Electron for desktop",
+      "mobile": "• Capacitor for mobile",
+      "i18n": "• React i18next for internationalization"
+    }
+  },
+  "dateTime": {
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    }
+  },
+  "trip": {
+    "duration": "{{duration}} hours",
+    "seats": "{{seats}} seats",
+    "company": "{{company}}",
+    "bookSeat": "Book Seat",
+    "schedule": "Schedule",
+    "policy": "Policy",
+    "tripCount": "{{count}} trips",
+    "filter": "Filter"
+  },
+  "tripInfo": {
+    "title": "Trip Information"
+  },
+  "trip.schedule": "Schedule",
+  "trip.policy": "Policy",
+  "trip.bookSeat": "Book a seat",
+  "selectTrip": "Select a trip",
+  "duration": "{{count}} hours",
+  "seats": "{{count}} seats",
+  "vehicle.company.hai_hanh": "Hai Hanh Bus",
+  "vehicle.company.phuong_trang": "Phuong Trang Bus",
+  "vehicle.company.mai_linh": "Mai Linh Bus",
+  "vehicle.company.thanh_buoi": "Thanh Buoi Bus",
+  "vehicle.company.hoang_long": "Hoang Long Bus",
+  "vehicle.company.kumho": "Kumho Bus",
+  "vehicle.type.limousine": "Limousine",
+  "location.quang_phu": "Quang Phu (Cu Mga)",
+  "location.da_nang_bus_station": "Da Nang Central Bus Station",
+  "tripDetails": {
+    "company": "Company",
+    "route": "Route",
+    "departureDate": "Departure Date",
+    "licensePlate": "License Plate",
+    "vehicleType": "Vehicle Type",
+    "duration": "Duration"
+  },
+  "paymentInfo": {
+    "title": "Payment Information",
+    "qrCodeWillExpire": "The QR code will expire at",
+    "openApp": "Open your banking app or e-wallet",
+    "scanQrCode": "Use the QR scan feature",
+    "waitForConfirmation": "Wait for confirmation",
+    "cantScanQrCode": "Can't scan the QR code?",
+    "bank": "Bank",
+    "accountNumber": "Account Number",
+    "accountHolder": "Account Holder",
+    "totalAmount": "Total Amount",
+    "content": "Content"
+  },
+  "day": {
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat",
+    "sunday": "Sun"
+  },
+  "month": {
+    "july": "July",
+    "august": "August"
+  },
+  "qrModal": {
+    "title": "Scan Ticket QR Code",
+    "ticket": "Ticket"
+  },
+  "orderDetail": {
+    "title": "Ticket Details",
+    "departureDate": "Departure Date",
+    "customerInfo": "Customer Information",
+    "customerName": "Full Name",
+    "customerNameValue": "Nguyen Van Tung",
+    "phoneNumber": "Phone Number",
+    "ticket": "Ticket",
+    "seatInfo": "Private room seat",
+    "complete": "Complete",
+    "touchToZoom": "Touch to zoom"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": {
+      "title": "Appearance",
+      "darkMode": "Dark mode"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "enable": "Enable notifications"
+    },
+    "data": {
+      "title": "Data",
+      "autoSync": "Auto-sync data"
+    },
+    "platformInfo": {
+      "title": "Platform Info",
+      "platform": "Platform",
+      "electron": "Electron",
+      "web": "Web",
+      "userAgent": "User Agent"
+    }
+  },
+  "tripCustomerInfo": {
+    "title": "Customer Information",
+    "name": "Full Name",
+    "phone": "Phone Number"
+  },
+  "guide": {
+    "title": "User Guide",
+    "subtitle": "Learn how to use the bus booking system step by step",
+    "details": "Step Details",
+    "navigation": {
+      "prevStep": "Previous",
+      "nextStep": "Next",
+      "goToStep": "Go to step {{step}}"
+    },
+    "tips": {
+      "title": "💡 Tip",
+      "step1": "Make sure you have your ID ready as passenger names must match official documents.",
+      "step2": "Peak hours (7-9 AM, 5-7 PM) tend to have more schedule options but may be more expensive.",
+      "step3": "Double-check your phone number - you'll receive booking confirmations via SMS.",
+      "step4": "Keep your payment confirmation safe until you receive your ticket.",
+      "step5": "Download your ticket immediately and save a backup copy on your device."
+    },
+    "steps": {
+      "step1": {
+        "title": "Welcome to Bus Booking",
+        "description": "Learn how to book your bus ticket easily",
+        "details": [
+          "Select your departure and destination",
+          "Choose your preferred travel date",
+          "Browse available routes and schedules"
+        ]
+      },
+      "step2": {
+        "title": "Choose Your Schedule",
+        "description": "Pick the perfect time for your journey",
+        "details": [
+          "View departure and arrival times",
+          "Check seat availability",
+          "Compare prices across different operators",
+          "Select your preferred schedule"
+        ]
+      },
+      "step3": {
+        "title": "Enter Passenger Information",
+        "description": "Provide your details for booking",
+        "details": [
+          "Enter full name as shown on ID",
+          "Provide valid phone number",
+          "Add email for booking confirmation",
+          "Review terms and conditions"
+        ]
+      },
+      "step4": {
+        "title": "Review and Pay",
+        "description": "Complete your booking securely",
+        "details": [
+          "Review all booking details",
+          "Choose payment method",
+          "Complete secure payment",
+          "Receive booking confirmation"
+        ]
+      },
+      "step5": {
+        "title": "Your Ticket is Ready",
+        "description": "Download and save your ticket",
+        "details": [
+          "Capture your QR code for easy access",
+          "Arrive at station 30 minutes early",
+          "Show QR code when boarding"
+        ]
+      }
+    }
+  },
+  "booker_information": "Booker Information",
+  "book_now": "Book Now",
+  "chair": "Chair",
+  "bed": "Bed"
+}

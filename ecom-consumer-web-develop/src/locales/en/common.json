@@ -1,0 +1,114 @@
+{
+  "app": {
+    "title": "Sieu Booking App",
+    "description": "Your ultimate booking solution"
+  },
+  "navigation": {
+    "home": "Home",
+    "schedule": "Schedule",
+    "search": "Search",
+    "news": "News",
+    "contact": "Contact",
+    "about": "About",
+    "login": "Login",
+    "register": "Register"
+  },
+  "header": {
+    "home": "Home",
+    "schedule": "Schedule",
+    "search": "Ticket Search",
+    "promotions": "Packages",
+    "news": "News",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register"
+  },
+  "home": {
+    "hero": {
+      "title1": "BOOK BUS TICKETS",
+      "title2": "DEPART NOW",
+      "subtitle": "easy, fast, convenient"
+    },
+    "form": {
+      "oneWay": "One Way",
+      "roundTrip": "Round Trip",
+      "guide": "Booking Guide",
+      "departure": "Departure",
+      "departurePlaceholder": "Where do you want to depart from?",
+      "destination": "Destination",
+      "destinationPlaceholder": "Where do you want to go?",
+      "departureDate": "Departure Date",
+      "returnDate": "Return Date",
+      "numberOfTickets": "Tickets",
+      "search": "FIND TRIPS",
+      "selectDate": "Select Date",
+      "recentSearches": "Recent Searches",
+      "clearAll": "Clear All",
+      "tickets": "tickets"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "reset": "Reset"
+  },
+  "booking": {
+    "title": "Booking",
+    "new": "New Booking",
+    "edit": "Edit Booking",
+    "details": "Booking Details",
+    "date": "Date",
+    "time": "Time",
+    "duration": "Duration",
+    "status": "Status",
+    "confirmed": "Confirmed",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "form": {
+    "validation": {
+      "required": "This field is required",
+      "email": "Please enter a valid email",
+      "phone": "Please enter a valid phone number",
+      "date": "Please select a valid date",
+      "time": "Please select a valid time",
+      "selectDeparture": "Please select departure location",
+      "selectDestination": "Please select destination",
+      "selectDepartureDate": "Please select departure date",
+      "selectReturnDate": "Please select return date",
+      "enterTickets": "Please enter number of tickets",
+      "enterTicketNumber": "Please enter ticket quantity",
+      "ticketsGreaterThanZero": "Number of tickets must be greater than 0",
+      "maxTicketsExceeded": "Maximum {{max}} tickets allowed per booking",
+      "departureDatePast": "Departure date cannot be in the past",
+      "returnDateAfterDeparture": "Return date must be after departure date"
+    }
+  },
+  "language": {
+    "switch": "Switch Language",
+    "english": "English",
+    "vietnamese": "Vietnamese"
+  },
+  "search": {
+    "noPlacesFound": "No places found.",
+    "placesTitle": "Province/City",
+    "departureTrip": "Departure trip",
+    "returnTrip": "Return trip",
+    "busesCount": "buses",
+    "missingSearchInfo": "Missing search information. Please perform a new search.",
+    "newSearch": "New search",
+    "updateSearch": "Update search"
+  }
+}

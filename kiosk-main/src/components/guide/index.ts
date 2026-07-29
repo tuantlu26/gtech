@@ -1,0 +1,6 @@
+export { GuideHeader } from './GuideHeader'
+export { StepIndicator } from './StepIndicator'
+export { GuideContent } from './GuideContent'
+export { GuideNavigation } from './GuideNavigation'
+export { TipBox } from './TipBox'
+export type { Step } from './types' 

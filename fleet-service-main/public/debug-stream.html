@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .debug-section {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+        .success {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Stream Debug Tool</h1>
+
+    <div class="debug-section">
+        <h3>Camera ID</h3>
+        <input type="text" id="cameraId" placeholder="Enter camera ID" style="width: 300px; padding: 5px;">
+        <button class="button" onclick="setCameraId()">Set Camera ID</button>
+        <div id="currentCameraId" style="margin-top: 10px;"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>JWT Token</h3>
+        <input type="text" id="authToken" placeholder="Enter JWT token" style="width: 500px; padding: 5px;">
+        <button class="button" onclick="setToken()">Set Token</button>
+    </div>
+
+    <div class="debug-section">
+        <h3>Stream Actions</h3>
+        <button class="button" onclick="forceStopStream()">Force Stop Stream</button>
+        <button class="button" onclick="startStream()">Start Stream</button>
+        <button class="button" onclick="getStreamDebug()">Get Debug Info</button>
+        <button class="button" onclick="checkHLSFile()">Check HLS File</button>
+    </div>
+
+    <div class="debug-section">
+        <h3>Test URLs</h3>
+        <div id="testUrls"></div>
+    </div>
+
+    <div class="debug-section">
+        <h3>Results</h3>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        let currentCameraId = '6a25a8da-8173-4f14-8466-46abe72e4bce';
+        let authToken = localStorage.getItem('debugToken') || '';
+
+        document.getElementById('cameraId').value = currentCameraId;
+        document.getElementById('authToken').value = authToken;
+        updateDisplay();
+
+        function setCameraId() {
+            currentCameraId = document.getElementById('cameraId').value;
+            updateDisplay();
+        }
+
+        function setToken() {
+            authToken = document.getElementById('authToken').value;
+            localStorage.setItem('debugToken', authToken);
+        }
+
+        function updateDisplay() {
+            document.getElementById('currentCameraId').innerHTML = `Current Camera ID: <strong>${currentCameraId}</strong>`;
+
+            const hlsUrl = `/hls/${currentCameraId}/index.m3u8`;
+            const debugUrl = `/api/v1/devices/cameras/${currentCameraId}/stream/debug`;
+
+            document.getElementById('testUrls').innerHTML = `
+                <div>HLS URL: <a href="${hlsUrl}" target="_blank">${hlsUrl}</a></div>
+                <div>Debug URL: <a href="${debugUrl}" target="_blank">${debugUrl}</a></div>
+            `;
+        }
+
+        function getAuthHeaders() {
+            return {
+                'Authorization': `Bearer ${authToken}`,
+                'Content-Type': 'application/json'
+            };
+        }
+
+        function showResult(title, data, isError = false) {
+            const resultDiv = document.getElementById('results');
+            const color = isError ? 'error' : 'success';
+
+            resultDiv.innerHTML = `
+                <h4 class="${color}">${title}</h4>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            ` + resultDiv.innerHTML;
+        }
+
+        async function forceStopStream() {
+            try {
+                const response = await fetch(`/api/v1/devices/cameras/${currentCameraId}/stream/force-stop`, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
+                });
+
+                if (response.ok) {
+                    showResult('✅ Force Stop Stream', { status: 'success' });
+                } else {
+                    const error = await response.json();
+                    showResult('❌ Force Stop Stream Failed', error, true);
+                }
+            } catch (error) {
+                showResult('❌ Force Stop Stream Error', { error: error.message }, true);
+            }
+        }
+
+        async function startStream() {
+            try {
+                const response = await fetch(`/api/v1/devices/cameras/${currentCameraId}/stream/start`, {
+                    method: 'POST',
+                    headers: getAuthHeaders()
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('✅ Start Stream', data);
+                } else {
+                    const error = await response.json();
+                    showResult('❌ Start Stream Failed', error, true);
+                }
+            } catch (error) {
+                showResult('❌ Start Stream Error', { error: error.message }, true);
+            }
+        }
+
+        async function getStreamDebug() {
+            try {
+                const response = await fetch(`/api/v1/devices/cameras/${currentCameraId}/stream/debug`, {
+                    headers: getAuthHeaders()
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('🔍 Debug Info', data);
+                } else {
+                    const error = await response.json();
+                    showResult('❌ Debug Info Failed', error, true);
+                }
+            } catch (error) {
+                showResult('❌ Debug Info Error', { error: error.message }, true);
+            }
+        }
+
+        async function checkHLSFile() {
+            try {
+                const hlsUrl = `/hls/${currentCameraId}/index.m3u8`;
+                const response = await fetch(hlsUrl);
+
+                if (response.ok) {
+                    const content = await response.text();
+                    showResult('✅ HLS File Check', {
+                        status: 'File exists and accessible',
+                        contentType: response.headers.get('content-type'),
+                        content: content.substring(0, 500) + (content.length > 500 ? '...' : '')
+                    });
+                } else {
+                    showResult('❌ HLS File Check Failed', {
+                        status: response.status,
+                        statusText: response.statusText,
+                        url: hlsUrl
+                    }, true);
+                }
+            } catch (error) {
+                showResult('❌ HLS File Check Error', { error: error.message }, true);
+            }
+        }
+
+        // Auto-update display when page loads
+        updateDisplay();
+    </script>
+</body>
+</html>

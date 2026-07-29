@@ -1,0 +1,99 @@
+---
+description: TanStack Query data fetching and state management guidelines
+---
+
+# TanStack Query Best Practices
+
+## Query Organization
+- Create dedicated query hooks for each data type
+- Use consistent query key patterns
+- Co-locate query functions with related components or in dedicated query files
+
+```tsx
+// Query hook pattern
+export const useUserQuery = (userId: string) => {
+  return useQuery({
+    queryKey: ['user', userId],
+    queryFn: () => fetchUser(userId),
+    enabled: !!userId,
+  })
+}
+
+// Mutation hook pattern
+export const useUpdateUserMutation = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: updateUser,
+    onSuccess: (data) => {
+      queryClient.invalidateQueries(['user', data.id])
+    },
+  })
+}
+```
+
+## Query Keys
+- Use hierarchical array-based query keys
+- Include all variables that affect the query
+- Create query key factories for consistency
+
+```tsx
+// Query key factory
+export const userKeys = {
+  all: ['users'] as const,
+  lists: () => [...userKeys.all, 'list'] as const,
+  list: (filters: UserFilters) => [...userKeys.lists(), filters] as const,
+  details: () => [...userKeys.all, 'detail'] as const,
+  detail: (id: string) => [...userKeys.details(), id] as const,
+}
+```
+
+## Error Handling
+- Implement global error handling with QueryClient
+- Use error boundaries for query errors
+- Provide meaningful error messages to users
+- Handle network errors gracefully
+
+```tsx
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) => {
+        if (error.status === 404) return false
+        return failureCount < 3
+      },
+      staleTime: 5 * 60 * 1000, // 5 minutes
+    },
+  },
+})
+```
+
+## Caching Strategy
+- Set appropriate stale times based on data freshness requirements
+- Use background refetching for frequently accessed data
+- Implement optimistic updates for mutations
+- Cache user-specific data separately
+
+## Loading States
+- Use `isLoading` vs `isFetching` appropriately
+- Implement skeleton loading for better UX
+- Show loading indicators for slow queries
+- Handle initial loading vs background refetching differently
+
+## Mutations
+- Always invalidate or update related queries after mutations
+- Use optimistic updates for instant UI feedback
+- Implement rollback on mutation failure
+- Batch related mutations when possible
+
+## Performance
+- Use pagination for large datasets
+- Implement infinite queries for lists
+- Prefetch data for predictable navigation patterns
+- Remove unused queries from cache when appropriate
+
+## DevTools
+- Use React Query DevTools in development
+- Monitor query performance and cache hit rates
+- Debug stale data and refetching behavior
+

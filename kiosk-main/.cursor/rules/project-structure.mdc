@@ -1,0 +1,29 @@
+---
+alwaysApply: true
+---
+
+# Project Structure Guide
+
+This is a React TypeScript application with Electron and Capacitor support for cross-platform deployment.
+
+## Main Entry Points
+- Web: [index.html](mdc:index.html) loads [src/main.tsx](mdc:src/main.tsx)
+- Electron: [electron/main.ts](mdc:electron/main.ts) with preload script [electron/preload.ts](mdc:electron/preload.ts)
+- Configuration: [capacitor.config.ts](mdc:capacitor.config.ts) for mobile deployments
+
+## Source Structure
+- **Components**: Place in `src/components/` following atomic design principles
+- **Routes**: TanStack Router routes in [src/routes/](mdc:src/routes/) directory
+- **Assets**: Static assets in [src/assets/](mdc:src/assets/) and [public/](mdc:public/)
+- **Types**: TypeScript types should be co-located or in dedicated type files
+
+## Configuration Files
+- TypeScript: [tsconfig.json](mdc:tsconfig.json) (main), [tsconfig.app.json](mdc:tsconfig.app.json) (app), [tsconfig.electron.json](mdc:tsconfig.electron.json) (electron)
+- Build: [vite.config.ts](mdc:vite.config.ts) for web bundling
+- Linting: [eslint.config.js](mdc:eslint.config.js)
+
+## Key Principles
+- Keep components small and focused
+- Use TypeScript strictly with proper type definitions
+- Follow SOLID principles for maintainable code
+- Organize by feature when components grow beyond atomic structure

@@ -1,0 +1,200 @@
+---
+globs: src/components/**/*
+description: Atomic Design methodology for component organization
+---
+
+# Atomic Design Principles
+
+## Component Hierarchy
+
+### Atoms (src/components/atoms/)
+- Smallest UI building blocks (buttons, inputs, labels, icons)
+- Cannot be broken down further without losing functionality
+- Should be highly reusable and pure
+- No business logic, only presentation
+
+```tsx
+// Button atom example
+interface ButtonProps {
+  variant: 'primary' | 'secondary' | 'danger'
+  size: 'sm' | 'md' | 'lg'
+  children: React.ReactNode
+  onClick?: () => void
+  disabled?: boolean
+}
+
+export const Button: React.FC<ButtonProps> = ({
+  variant,
+  size,
+  children,
+  ...props
+}) => {
+  return (
+    <button
+      className={`btn btn-${variant} btn-${size}`}
+      {...props}
+    >
+      {children}
+    </button>
+  )
+}
+```
+
+### Molecules (src/components/molecules/)
+- Groups of atoms functioning together
+- Simple components with single responsibility
+- Can contain basic interaction logic
+
+```tsx
+// SearchInput molecule example
+import { Input } from '../atoms/Input'
+import { Button } from '../atoms/Button'
+
+interface SearchInputProps {
+  placeholder?: string
+  onSearch: (value: string) => void
+}
+
+export const SearchInput: React.FC<SearchInputProps> = ({
+  placeholder,
+  onSearch
+}) => {
+  const [value, setValue] = useState('')
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    onSearch(value)
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex gap-2">
+      <Input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder={placeholder}
+      />
+      <Button type="submit" variant="primary">
+        Search
+      </Button>
+    </form>
+  )
+}
+```
+
+### Organisms (src/components/organisms/)
+- Complex components made of molecules and atoms
+- Contain significant business logic
+- Represent distinct sections of an interface
+
+```tsx
+// UserCard organism example
+import { Avatar } from '../atoms/Avatar'
+import { Button } from '../atoms/Button'
+import { UserInfo } from '../molecules/UserInfo'
+
+interface UserCardProps {
+  user: User
+  onEdit: (user: User) => void
+  onDelete: (userId: string) => void
+}
+
+export const UserCard: React.FC<UserCardProps> = ({
+  user,
+  onEdit,
+  onDelete
+}) => {
+  return (
+    <div className="user-card">
+      <Avatar src={user.avatar} alt={user.name} />
+      <UserInfo user={user} />
+      <div className="actions">
+        <Button variant="secondary" onClick={() => onEdit(user)}>
+          Edit
+        </Button>
+        <Button variant="danger" onClick={() => onDelete(user.id)}>
+          Delete
+        </Button>
+      </div>
+    </div>
+  )
+}
+```
+
+### Templates (src/components/templates/)
+- Page-level objects that place components into a layout
+- Focus on structure rather than content
+- No actual data, just placeholder content
+
+```tsx
+// ProfileTemplate example
+interface ProfileTemplateProps {
+  header: React.ReactNode
+  sidebar: React.ReactNode
+  content: React.ReactNode
+  footer: React.ReactNode
+}
+
+export const ProfileTemplate: React.FC<ProfileTemplateProps> = ({
+  header,
+  sidebar,
+  content,
+  footer
+}) => {
+  return (
+    <div className="profile-layout">
+      <header className="profile-header">{header}</header>
+      <div className="profile-body">
+        <aside className="profile-sidebar">{sidebar}</aside>
+        <main className="profile-content">{content}</main>
+      </div>
+      <footer className="profile-footer">{footer}</footer>
+    </div>
+  )
+}
+```
+
+### Pages (src/routes/)
+- Specific instances of templates with real data
+- Handle data fetching and state management
+- Compose templates with actual content
+
+## Organization Guidelines
+
+### File Structure
+```
+src/components/
+├── atoms/
+│   ├── Button/
+│   │   ├── Button.tsx
+│   │   ├── Button.test.tsx
+│   │   └── index.ts
+├── molecules/
+├── organisms/
+└── templates/
+```
+
+### Naming Conventions
+- Use PascalCase for component names
+- Use descriptive names that indicate purpose
+- Atoms: basic UI elements (Button, Input, Icon)
+- Molecules: combined functionality (SearchForm, Navigation)
+- Organisms: complex features (ProductList, UserProfile)
+
+### Props and Data Flow
+- Props should flow down the atomic hierarchy
+- Atoms should be pure and predictable
+- Business logic should live in organisms and pages
+- Use composition over configuration when possible
+
+### Testing Strategy
+- Unit test atoms thoroughly
+- Integration test molecules and organisms
+- Use Storybook for component documentation
+- Test component contracts, not implementation details
+
+### Reusability Guidelines
+- Atoms should be 100% reusable
+- Molecules should be reusable within their domain
+- Organisms can be specific to their context
+- Always consider reusability when creating components
+
