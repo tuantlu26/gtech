@@ -1,0 +1,51 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# React Import Guidelines
+
+## Do Not Import React Unnecessarily
+
+This project uses modern React (17+) with the new JSX transform, which means you **do not need to import React** when:
+- Only using JSX syntax
+- Only using React hooks (useState, useEffect, etc.)
+- Only creating functional components
+
+## When TO Import React
+
+Only import React when you explicitly need to reference the React object:
+```typescript
+// ❌ DON'T - Unnecessary import
+import React from 'react'
+import { useState } from 'react'
+
+// ✅ DO - Only import what you need
+import { useState } from 'react'
+```
+
+## When React Import IS Needed
+
+```typescript
+// ✅ DO - When using React.forwardRef
+import React from 'react'
+const MyComponent = React.forwardRef(...)
+
+// ✅ DO - When using React.memo
+import React from 'react'
+const MyComponent = React.memo(...)
+
+// ✅ DO - When using React types explicitly
+import React from 'react'
+const ref: React.RefObject<HTMLDivElement> = useRef(null)
+```
+
+## Common Patterns in This Project
+
+- Import hooks directly: `import { useState, useEffect } from 'react'`
+- Import types directly: `import type { ReactNode } from 'react'`
+- Do not import the default React export unless explicitly needed
+
+This rule helps prevent TypeScript errors like:
+- `'React' is declared but its value is never read`
+- Unnecessary bundle size from unused imports

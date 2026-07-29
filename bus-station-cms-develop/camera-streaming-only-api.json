@@ -1,0 +1,296 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Camera Streaming API",
+    "description": "API endpoints for camera streaming functionality",
+    "version": "1.0.0"
+  },
+  "servers": [],
+  "paths": {
+    "/api/v1/devices/cameras/{id}/stream/start": {
+      "post": {
+        "operationId": "StreamController_startStream",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stream started successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start RTSP to HLS streaming for a camera",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}/stream/stop": {
+      "delete": {
+        "operationId": "StreamController_stopStream",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Stream stopped successfully"
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stop streaming for a camera",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}/stream/force-stop": {
+      "delete": {
+        "operationId": "StreamController_forceStopStream",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Stream force stopped successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Force stop streaming for a camera (removes from map)",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}/stream/debug": {
+      "get": {
+        "operationId": "StreamController_getStreamDebug",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Debug information"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get debug information for a camera stream",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/streams/active": {
+      "get": {
+        "operationId": "StreamController_getActiveStreams",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of active stream IDs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "activeStreams": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get list of active streams",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}/stream/status": {
+      "get": {
+        "operationId": "StreamController_getStreamStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stream status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cameraId": {
+                      "type": "string"
+                    },
+                    "isActive": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get stream status for a camera",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/streams/stop-all": {
+      "delete": {
+        "operationId": "StreamController_stopAllStreams",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "All streams stopped successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stop all active streams",
+        "tags": [
+          "Camera Streaming"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "JWT-auth": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "JWT",
+        "description": "Enter JWT token",
+        "in": "header"
+      },
+      "api-key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "API key for service-to-service communication"
+      }
+    },
+    "schemas": {
+      "StreamResponseDto": {
+        "type": "object",
+        "properties": {
+          "streamUrl": {
+            "type": "string",
+            "description": "HLS stream URL",
+            "example": "/hls/camera_213/index.m3u8"
+          },
+          "cameraId": {
+            "type": "string",
+            "description": "Camera ID",
+            "example": "camera_213"
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether stream is active",
+            "example": true
+          },
+          "startTime": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Stream start time",
+            "example": "2023-12-01T12:00:00Z"
+          }
+        },
+        "required": [
+          "streamUrl",
+          "cameraId",
+          "isActive",
+          "startTime"
+        ]
+      }
+    }
+  }
+}

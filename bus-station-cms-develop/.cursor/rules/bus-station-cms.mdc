@@ -1,0 +1,36 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+- Common:
+    - Thêm comment giải thích logic chính của đoạn code.
+    - Không được sử dụng các package ngoài trừ khi được yêu cầu rõ ràng.
+    - Ưu tiên code ngắn gọn, dễ hiểu, tuân thủ clean architecture.
+    - Nếu có nhiều cách giải quyết, hãy ưu tiên cách đơn giản nhất và giải thích ngắn gọn tại sao chọn cách đó.
+    - Sử dụng pattern MVVM để tạo logic liên quan đến page/store/logic/api.
+    - Áp dụng OOP để tổ chức code.
+    - Xoá import không sử dụng.
+    - KHÔNG tự động commit code. Chỉ thực hiện git add và để user tự commit.
+    - Khi có yêu cầu làm Modal không sử dụng Dialog mà sử dụng custom-modal.tsx có sẵn.
+
+ReactJS:
+    - Sử dụng React.memo cho functional component nhận props để tránh render lại khi props không đổi.
+    - Sử dụng useCallback để memoize function truyền xuống component con, tránh tạo function mới mỗi lần render.
+    - Sử dụng useMemo để memoize giá trị tính toán phức tạp hoặc phụ thuộc nhiều state/props.
+    - Ưu tiên lazy load hình ảnh (loading="lazy" cho <img>) và component/page không cần thiết khi load trang đầu.
+    - Tránh render lại không cần thiết bằng cách tách nhỏ component, chỉ truyền props cần thiết, tránh thay đổi state/props không cần thiết.
+    - Không truyền context quá rộng, tránh re-render toàn bộ cây component; ưu tiên state local nếu chỉ dùng trong 1 component.
+    - Dọn dẹp side effect trong useEffect để tránh memory leak.
+    - Tránh khai báo inline function/object/array trong JSX, dùng useCallback/useMemo nếu cần.
+    - Sử dụng key ổn định, duy nhất cho list.
+    - Không để lại console.log, code debug trong production.
+    - Nếu dùng class component, sử dụng PureComponent để tối ưu render.
+    - Chỉ import phần cần thiết của thư viện, tránh import toàn bộ.
+    - Luôn thêm comment giải thích logic tối ưu hóa hoặc lý do sử dụng hook tối ưu.
+    - Không viết tất cả các component vào 1 file.
+    - Không để 1 file qúa dài vượt quá 300 line
+
+ShardCn/ui:
+    - Ưu tiên sử dụng component của shardcn nếu shardcn hỗ trợ.
+

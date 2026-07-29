@@ -1,0 +1,2264 @@
+{
+	"info": {
+		"_postman_id": "742bb060-0657-4fdd-8db9-90ef4a2760a0",
+		"name": "I Parking 8",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31883513"
+	},
+	"item": [
+		{
+			"name": "Setup",
+			"item": [
+				{
+					"name": "001_Authentication",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Get access token return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Get access token has value\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('access_token');",
+									"    pm.environment.set(\"access_token\", jsonData.access_token);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "34c5f942-aec6-48ec-8547-ed947b7606d2",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "CU8cEU3yJ4hCEd6QAB",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "client_credentials",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{oauth}}/connect/token",
+							"host": [
+								"{{oauth}}"
+							],
+							"path": [
+								"connect",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Devices",
+			"item": [
+				{
+					"name": "Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data\", function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.totalCount).to.be.above(0);",
+									"",
+									"    const id = jsonData.data[0].id;",
+									"    pm.collectionVariables.set(\"device_0_id\", id);",
+									"",
+									"    const code = jsonData.data[0].code;",
+									"    pm.collectionVariables.set(\"device_0_code\", code);",
+									"",
+									"    const name = jsonData.data[0].name;",
+									"    pm.collectionVariables.set(\"device_0_name\", name);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"pageIndex\": 0,\n    \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/devices/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": 3,\n    \"code\": \"BDK_EE313\",\n    \"name\": \"BDK_EE313\",\n    \"parentId\": \"95ce4618-e066-46be-902d-62044ff68e01\",\n    \"enabled\": true,\n    \"attributes\": [\n        {\n            \"code\": \"typeCode\",\n            \"value\": 5\n        },\n        {\n            \"code\": \"baudrate\",\n            \"value\": \"2\"\n        },\n        {\n            \"code\": \"comport\",\n            \"value\": \"192.168.21.21\"\n        },\n        {\n            \"code\": \"communicationType\",\n            \"value\": 0\n        },\n        {\n            \"code\": \"password\",\n            \"value\": \"123456\"\n        },\n        {\n            \"code\": \"username\",\n            \"value\": \"admin\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/devices",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(`Match with device id ${pm.collectionVariables.get('device_id')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.id).to.be.equal(pm.collectionVariables.get('device_id'));",
+									"});",
+									"",
+									"pm.test(`Has device name ${pm.collectionVariables.get('device_name')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.name).to.be.equal(pm.collectionVariables.get('device_name'));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/devices/3a66cf5b-4256-4ea9-959d-b4df191d4384",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices",
+								"3a66cf5b-4256-4ea9-959d-b4df191d4384"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 202\", function () {",
+									"\tpm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(`Update device ${pm.collectionVariables.get('device_id')} successfully`, function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json).to.has.property('name');",
+									"",
+									"    const name = json.name;",
+									"    pm.collectionVariables.set(\"device_name\", name);",
+									"});",
+									"",
+									"pm.test(\"Has attributes above 0\", function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json.attributes.length).to.be.above(0);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"BDK_EE313\",\n    \"code\": \"BDK_EE313\",\n    \"enabled\": true,\n    \"type\": 3,\n    \"parentId\": \"95ce4618-e066-46be-902d-62044ff68e01\",\n \"attributes\": [\n        {\n            \"code\": \"typeCode\",\n            \"value\": 5\n        },\n        {\n            \"code\": \"baudrate\",\n            \"value\": \"2\"\n        },\n        {\n            \"code\": \"comport\",\n            \"value\": \"192.168.21.21\"\n        },\n        {\n            \"code\": \"communicationType\",\n            \"value\": 0\n        },\n        {\n            \"code\": \"password\",\n            \"value\": \"123456\"\n        },\n        {\n            \"code\": \"username\",\n            \"value\": \"admin\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/devices/3a66cf5b-4256-4ea9-959d-b4df191d4384",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices",
+								"3a66cf5b-4256-4ea9-959d-b4df191d4384"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"op\": \"replace\",\n        \"path\": \"enabled\",\n        \"value\": false\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/devices/3a66cf5b-4256-4ea9-959d-b4df191d4384",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices",
+								"3a66cf5b-4256-4ea9-959d-b4df191d4384"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/devices/3a66cf5b-4256-4ea9-959d-b4df191d4384",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"devices",
+								"3a66cf5b-4256-4ea9-959d-b4df191d4384"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"const access_token = pm.environment.get(\"access_token\");",
+							"",
+							"pm.request.headers.add({",
+							"    key: \"Authorization\",",
+							"    value: `Bearer ${access_token}`",
+							"});"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Customer Collections",
+			"item": [
+				{
+					"name": "Search",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paging\": false,\n  \"filter\": {\n    \"and\": [\n      {\n        \"or\": [\n          {\n            \"queryType\": \"TEXT\",\n            \"operation\": \"contains\",\n            \"queryKey\": \"cc.name\",\n            \"queryValue\": \"\"\n          },\n          {\n            \"queryType\": \"TEXT\",\n            \"operation\": \"contains\",\n            \"queryKey\": \"cc.code\",\n            \"queryValue\": \"\"\n          }\n        ]\n      },\n      {\n        \"and\": [\n          {\n            \"queryType\": \"BOOLEAN\",\n            \"operation\": \"eq\",\n            \"queryKey\": \"cc.deleted\",\n            \"queryValue\": \"false\"\n          }\n        ]\n      }\n    ]\n  },\n  \"sorts\": \"cc.created_utc=desc\",\n  \"pageIndex\": 1,\n  \"pageSize\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/customer-collections/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customer-collections",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Intenal2\",\n  \"parentId\": \"8fd58bd0-7945-4380-bce6-f5a27cc517c2\",\n  \"autoRenewal\": 3,\n  \"code\": \"Intenal2\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/customer-collections",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customer-collections"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"Intenal2\",\n  \"name\": \"Intenal2\",\n  \"autoRenewal\": 3,\n  \"parentId\": \"8fd58bd0-7945-4380-bce6-f5a27cc517c2\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/customer-collections/eb938ebb-780b-40e3-a047-03c941747568",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customer-collections",
+								"eb938ebb-780b-40e3-a047-03c941747568"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by Id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"url": {
+							"raw": "{{api}}/customer-collections/eb938ebb-780b-40e3-a047-03c941747568",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customer-collections",
+								"eb938ebb-780b-40e3-a047-03c941747568"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"url": {
+							"raw": "{{api}}/customer-collections/eb938ebb-780b-40e3-a047-03c941747568",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customer-collections",
+								"eb938ebb-780b-40e3-a047-03c941747568"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Customers",
+			"item": [
+				{
+					"name": "Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"paging\": true,\n    \"pageIndex\": 0,\n    \"pageSize\": 10,\n    \"filter\": null,\n    \"sorts\": \"createdUtc=desc\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/customers/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customers",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"MH371\",\n  \"name\": \"Mai Hương CP1\",\n  \"collectionId\": \"085586aa-5d38-4a09-893e-6520a4f74af1\",\n  \"address\": \"Hà Nội\",\n  \"phoneNumber\": \"033208544\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/customers",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"MH371\",\n  \"name\": \"Mai Hương CP1\",\n  \"collectionId\": \"085586aa-5d38-4a09-893e-6520a4f74af1\",\n  \"address\": \"Hà Nội\",\n  \"phoneNumber\": \"033208544\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/customers/5d081e0c-982c-4fc3-8124-eea63dc0a38e",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customers",
+								"5d081e0c-982c-4fc3-8124-eea63dc0a38e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by Id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							},
+							{
+								"key": "throwerror",
+								"value": "intercept"
+							}
+						],
+						"url": {
+							"raw": "{{api}}/customers/5d081e0c-982c-4fc3-8124-eea63dc0a38e",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customers",
+								"5d081e0c-982c-4fc3-8124-eea63dc0a38e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"url": {
+							"raw": "{{api}}/customers/5d081e0c-982c-4fc3-8124-eea63dc0a38e",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"customers",
+								"5d081e0c-982c-4fc3-8124-eea63dc0a38e"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Access key collections",
+			"item": [
+				{
+					"name": "Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data\", function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.totalCount).to.be.above(0);",
+									"",
+									"    pm.collectionVariables.set(\"access_key_collection_0_id\", jsonData.data[0].id);",
+									"    pm.collectionVariables.set(\"access_key_collection_0_code\", jsonData.data[0].code);",
+									"    pm.collectionVariables.set(\"access_key_collection_0_name\", jsonData.data[0].name);",
+									"",
+									"    pm.collectionVariables.set(\"access_key_collection_2_id\", jsonData.data[2].id);",
+									"    pm.collectionVariables.set(\"access_key_collection_2_code\", jsonData.data[2].code);",
+									"    pm.collectionVariables.set(\"access_key_collection_2_name\", jsonData.data[2].name);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"pageIndex\": 0,\n    \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-key-collections/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Thẻ lượt XM 3\",\n    \"code\": \"XML003\",\n    \"vehicleType\": 1,\n    \"enabled\": true,\n    \"attributes\": [\n        {\n            \"code\": \"charge.blocks\",\n            \"value\": \"[{\\\"from\\\":null,\\\"to\\\":null,\\\"blocks\\\":[{\\\"minutes\\\":60,\\\"value\\\":50000}]}]\"\n        },\n        {\n            \"code\": \"charge.penalties\",\n            \"value\": \"[{\\\"minutes\\\":0,\\\"value\\\":0}]\"\n        },\n        {\n            \"code\": \"charge.type\",\n            \"value\": \"TIME_INTERVAL\"\n        },\n        {\n            \"code\": \"charge.full_day_amount\",\n            \"value\": 0\n        },\n        {\n            \"code\": \"charge.apply_max_range_in_hours\",\n            \"value\": \"0\"\n        },\n        {\n            \"code\": \"charge.free_in_minutes\",\n            \"value\": \"0\"\n        },\n        {\n            \"code\": \"renewal.charge\",\n            \"value\": 0\n        },\n        {\n            \"code\": \"exit_by_loop\",\n            \"value\": false\n        },\n        {\n            \"code\": \"entry_by_loop\",\n            \"value\": false\n        },\n        {\n            \"code\": \"plate_number.validation.level\",\n            \"value\": \"EXACTLY\"\n        },\n        {\n            \"code\": \"plate_number.validation.method\",\n            \"value\": \"BOTH\"\n        },\n        {\n            \"code\": \"lanes\",\n            \"value\": \"[\\\"64c36952-3efb-442a-b0f6-860870554b3b\\\",\\\"9123b8d0-0195-4de6-84c8-4d785a269785\\\",\\\"f23ccb71-8d9e-49ab-be73-4149426f65ce\\\",\\\"a9223136-6ebb-4358-bc11-50556cf54407\\\"]\"\n        },\n        {\n            \"code\": \"type\",\n            \"value\": \"DAILY\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-key-collections",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(`Match with access key collection id ${pm.collectionVariables.get('access_key_collection_id')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.id).to.be.equal(pm.collectionVariables.get('access_key_collection_id'));",
+									"});",
+									"",
+									"pm.test(`Has access key collection name ${pm.collectionVariables.get('access_key_collection_name')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.name).to.be.equal(pm.collectionVariables.get('access_key_collection_name'));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/access-key-collections/deecb971-6650-4dc3-8bd4-0eb4aa2df6de",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections",
+								"deecb971-6650-4dc3-8bd4-0eb4aa2df6de"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 202\", function () {",
+									"\tpm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(`Update acces key collection ${pm.collectionVariables.get('access_key_collection_id')} successfully`, function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json).to.has.property('name');",
+									"",
+									"    const name = json.name;",
+									"    pm.collectionVariables.set(\"access_key_collection_name\", name);",
+									"});",
+									"",
+									"pm.test(\"Has attributes above 0\", function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json.attributes.length).to.be.above(0);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"deecb971-6650-4dc3-8bd4-0eb4aa2df6de\",\n  \"name\": \"Thẻ lượt XM 3\",\n  \"code\": \"XML003\",\n  \"vehicleType\": 1,\n  \"enabled\": true,\n  \"attributes\": [\n    {\n      \"code\": \"charge.penalties\",\n      \"value\": \"[{\\\"minutes\\\":0,\\\"value\\\":0}]\"\n    },\n    {\n      \"code\": \"charge.blocks\",\n      \"value\": \"[{\\\"from\\\":null,\\\"to\\\":null,\\\"blocks\\\":[{\\\"minutes\\\":60,\\\"value\\\":50000}]}]\"\n    },\n    {\n      \"code\": \"charge.type\",\n      \"value\": \"TIME_INTERVAL\"\n    },\n    {\n      \"code\": \"charge.full_day_amount\",\n      \"value\": 0\n    },\n    {\n      \"code\": \"charge.apply_max_range_in_hours\",\n      \"value\": 0\n    },\n    {\n      \"code\": \"charge.free_in_minutes\",\n      \"value\": 0\n    },\n    {\n      \"code\": \"renewal.charge\",\n      \"value\": 0\n    },\n    {\n      \"code\": \"exit_by_loop\",\n      \"value\": false\n    },\n    {\n      \"code\": \"entry_by_loop\",\n      \"value\": false\n    },\n    {\n      \"code\": \"plate_number.validation.level\",\n      \"value\": \"EXACTLY\"\n    },\n    {\n      \"code\": \"plate_number.validation.method\",\n      \"value\": \"BOTH\"\n    },\n    {\n      \"code\": \"lanes\",\n      \"value\": \"[\\\"64c36952-3efb-442a-b0f6-860870554b3b\\\",\\\"9123b8d0-0195-4de6-84c8-4d785a269785\\\",\\\"f23ccb71-8d9e-49ab-be73-4149426f65ce\\\",\\\"a9223136-6ebb-4358-bc11-50556cf54407\\\"]\"\n    },\n    {\n      \"code\": \"type\",\n      \"value\": \"DAILY\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-key-collections/deecb971-6650-4dc3-8bd4-0eb4aa2df6de",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections",
+								"deecb971-6650-4dc3-8bd4-0eb4aa2df6de"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n    {\n        \"op\": \"replace\",\n        \"path\": \"enabled\",\n        \"value\": true\n    }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-key-collections/deecb971-6650-4dc3-8bd4-0eb4aa2df6de",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections",
+								"deecb971-6650-4dc3-8bd4-0eb4aa2df6de"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/access-key-collections/deecb971-6650-4dc3-8bd4-0eb4aa2df6de",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-key-collections",
+								"deecb971-6650-4dc3-8bd4-0eb4aa2df6de"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"const access_token = pm.environment.get(\"access_token\");",
+							"",
+							"pm.request.headers.add({",
+							"    key: \"Authorization\",",
+							"    value: `Bearer ${access_token}`",
+							"});"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Access keys",
+			"item": [
+				{
+					"name": "Search",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has data\", function() {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.totalCount).to.be.above(0);",
+									"",
+									"    const id = jsonData.data[0].id;",
+									"    pm.collectionVariables.set(\"access_key_0_id\", id);",
+									"",
+									"    const code = jsonData.data[0].code;",
+									"    pm.collectionVariables.set(\"access_key_0_code\", code);",
+									"",
+									"    const name = jsonData.data[0].name;",
+									"    pm.collectionVariables.set(\"access_key_0_name\", name);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"queryCriteria\": {\n        \"paging\": true,\n        \"pageIndex\": 0,\n        \"pageSize\": 10,\n        \"filter\": {\n            \"and\": [\n                {\n                    \"and\": [\n                        {\n                            \"queryType\": \"TEXT\",\n                            \"operation\": \"neq\",\n                            \"queryKey\": \"type\",\n                            \"queryValue\": \"VEHICLE\"\n                        },\n                        {\n                            \"queryType\": \"BOOLEAN\",\n                            \"operation\": \"eq\",\n                            \"queryKey\": \"deleted\",\n                            \"queryValue\": \"false\"\n                        }\n                    ]\n                }\n            ]\n        },\n        \"sorts\": \"updatedUtc=desc\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add - no metrics",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"XM2\",\n    \"code\": \"XM2\",\n    \"collectionId\": \"19bc8240-54d2-4153-92cb-d84582e64745\",\n    \"type\": 1,\n    \"status\": 1,\n    \"note\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add - with metrics",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Xe may lượt 002\",\n  \"code\": \"30A77234\",\n  \"customerId\": \"b4c65465-ad4b-478f-909b-62c0d5689db1\",\n  \"metrics\": [\n    \"c7b167bb-c80e-4300-8f9b-0fb7d827c9ec\"\n  ],\n  \"activateUtc\": \"2025-06-17T07:03:06.423Z\",\n  \"expiredUtc\": \"2025-07-17T16:59:59.423Z\",\n  \"status\": 1,\n  \"collectionId\": \"19bc8240-54d2-4153-92cb-d84582e64745\",\n  \"note\": \"xe máy\",\n  \"type\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(`Match with access key id ${pm.collectionVariables.get('access_key_id')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.id).to.be.equal(pm.collectionVariables.get('access_key_id'));",
+									"});",
+									"",
+									"pm.test(`Has access key name ${pm.collectionVariables.get('access_key_name')}`, function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.name).to.be.equal(pm.collectionVariables.get('access_key_name'));",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/access-keys/e2a3e416-de09-4a46-bd6f-065ebfd10087",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys",
+								"e2a3e416-de09-4a46-bd6f-065ebfd10087"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update thẻ",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 404\", function () {",
+									"\tpm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"XM2\",\n  \"code\": \"XM2\",\n  \"collectionId\": \"19bc8240-54d2-4153-92cb-d84582e64745\",\n  \"type\": 1,\n  \"status\": 1,\n  \"note\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys/c7b167bb-c80e-4300-8f9b-0fb7d827c9ec",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys",
+								"c7b167bb-c80e-4300-8f9b-0fb7d827c9ec"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update xe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 202\", function () {",
+									"\tpm.response.to.have.status(202);",
+									"});",
+									"",
+									"pm.test(`Update acces key ${pm.collectionVariables.get('access_key_id')} successfully`, function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json).to.has.property('name');",
+									"",
+									"    const name = json.name;",
+									"    pm.collectionVariables.set(\"access_key_name\", name);",
+									"});",
+									"",
+									"pm.test(\"Has metrics equals 0\", function () {",
+									"    const json = pm.response.json();",
+									"    pm.expect(json).not.to.has.property('metrics');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Xe may lượt 002\",\n  \"code\": \"30A77234\",\n  \"customerId\": \"b4c65465-ad4b-478f-909b-62c0d5689db1\",\n  \"metrics\": [\n    \"c7b167bb-c80e-4300-8f9b-0fb7d827c9ec\"\n  ],\n  \"activateUtc\": \"2025-06-17T07:03:06.000Z\",\n  \"expiredUtc\": \"2025-07-17T16:59:59.000Z\",\n  \"status\": 1,\n  \"collectionId\": \"19bc8240-54d2-4153-92cb-d84582e64745\",\n  \"note\": \"xe máy\",\n  \"type\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys/e2a3e416-de09-4a46-bd6f-065ebfd10087",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys",
+								"e2a3e416-de09-4a46-bd6f-065ebfd10087"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Patch",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ids\": [\n    \"e2a3e416-de09-4a46-bd6f-065ebfd10087\"\n  ],\n  \"jsonPatchDocument\": [\n    {\n      \"op\": \"replace\",\n      \"path\": \"status\",\n      \"value\": 1\n    },\n    {\n      \"op\": \"replace\",\n      \"path\": \"note\",\n      \"value\": \"xe máy\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/access-keys",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Has return status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/access-keys/c7b167bb-c80e-4300-8f9b-0fb7d827c9ec",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"access-keys",
+								"c7b167bb-c80e-4300-8f9b-0fb7d827c9ec"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							"const access_token = pm.environment.get(\"access_token\");",
+							"",
+							"pm.request.headers.add({",
+							"    key: \"Authorization\",",
+							"    value: `Bearer ${access_token}`",
+							"});"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Entries",
+			"item": [
+				{
+					"name": "Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"paging\": true,\n    \"pageIndex\": 0,\n    \"pageSize\": 10,\n    \"filter\": \"{\\\"and\\\":[{\\\"queryType\\\":\\\"BOOLEAN\\\",\\\"operation\\\":\\\"eq\\\",\\\"queryKey\\\":\\\"exited\\\",\\\"queryValue\\\":\\\"false\\\"},{\\\"queryType\\\":\\\"DATETIME\\\",\\\"operation\\\":\\\"between\\\",\\\"queryKey\\\":\\\"createdUtc\\\",\\\"queryValue\\\":\\\"[2025-03-03 10:33:49, 2026-03-30 10:33:49]\\\"}]}\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/entries/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"entries",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"deviceId\": \"a9223136-6ebb-4358-bc11-50556cf54407\",\n    \"accessKeyId\": \"d3a03cf4-a756-4027-8367-fc90bef23553\",\n    \"plateNumber\": \"37N77188\",\n    \"ignoreValidator\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/entries",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"entries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Image",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "postman-cloud:///1ef4362d-4ae8-4d80-991c-cab7ca42927d"
+								},
+								{
+									"key": "type",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{api}}/entries/01977cd2-a031-7bfa-874e-4e61c32d685a/upload/image",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"entries",
+								"01977cd2-a031-7bfa-874e-4e61c32d685a",
+								"upload",
+								"image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/entries/01977cd2-a031-7bfa-874e-4e61c32d685a",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"entries",
+								"01977cd2-a031-7bfa-874e-4e61c32d685a"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Exits",
+			"item": [
+				{
+					"name": "Search",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json, text/plain, */*"
+							},
+							{
+								"key": "Accept-Language",
+								"value": "en-US,en;q=0.9,vi;q=0.8"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer D1408BAC6CA92A4DA3BCAEBF8FCABF9A0E49E2334F8EEB0F8BCEC9FB75605865"
+							},
+							{
+								"key": "Connection",
+								"value": "keep-alive"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Origin",
+								"value": "http://14.160.26.45:2000"
+							},
+							{
+								"key": "Referer",
+								"value": "http://14.160.26.45:2000/"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.0.0"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"paging\": true,\n    \"pageIndex\": 0,\n    \"pageSize\": 10,\n    \"filter\": \"{\\\"and\\\":[{\\\"queryType\\\":\\\"DATETIME\\\",\\\"operation\\\":\\\"between\\\",\\\"queryKey\\\":\\\"createdUtc\\\",\\\"queryValue\\\":\\\"[2025-02-28 17:00:00, 2026-03-24 16:59:59]\\\"}]}\"\n}"
+						},
+						"url": {
+							"raw": "{{api}}/exits/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"exits",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"deviceId\": \"f23ccb71-8d9e-49ab-be73-4149426f65ce\",\n    \"accessKeyId\": \"d3a03cf4-a756-4027-8367-fc90bef23553\",\n    \"plateNumber\": \"37N77188\",\n    \"ignoreValidator\": false\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/exits",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"exits"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Image",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "postman-cloud:///1ef4362d-4ae8-4d80-991c-cab7ca42927d"
+								},
+								{
+									"key": "type",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{api}}/exits/01977ccc-992a-7cf8-b380-5d9ce6427962/upload/image",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"exits",
+								"01977ccc-992a-7cf8-b380-5d9ce6427962",
+								"upload",
+								"image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{api}}/exits/01977ccc-992a-7cf8-b380-5d9ce6427962",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"exits",
+								"01977ccc-992a-7cf8-b380-5d9ce6427962"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Transaction",
+			"item": [
+				{
+					"name": "Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"targetType\":\"Exit\",\n    \"TargetId\": \"01977ccc-992a-7cf8-b380-5d9ce6427962\",\n    \"Provider\": \"NONE\",\n    \"Method\": \"CASH\",\n    \"Amount\": 5000\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/transactions",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"and\": [\n        {\n            \"queryType\": \"DATETIME\",\n            \"operation\": \"between\",\n            \"queryKey\": \"createdUtc\",\n            \"queryValue\": \"[2025-06-16 17:00:00, 2025-06-17 16:59:59]\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{api}}/transactions/search",
+							"host": [
+								"{{api}}"
+							],
+							"path": [
+								"transactions",
+								"search"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{access_token}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "device_0_code",
+			"value": ""
+		},
+		{
+			"key": "device_0_name",
+			"value": ""
+		},
+		{
+			"key": "device_id",
+			"value": ""
+		},
+		{
+			"key": "device_name",
+			"value": ""
+		},
+		{
+			"key": "device_code",
+			"value": ""
+		},
+		{
+			"key": "device_0_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_0_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_0_code",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_0_name",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_name",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_code",
+			"value": ""
+		},
+		{
+			"key": "access_key_0_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_0_code",
+			"value": ""
+		},
+		{
+			"key": "access_key_0_name",
+			"value": ""
+		},
+		{
+			"key": "access_key_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_name",
+			"value": ""
+		},
+		{
+			"key": "access_key_code",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_2_id",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_2_code",
+			"value": ""
+		},
+		{
+			"key": "access_key_collection_2_name",
+			"value": ""
+		},
+		{
+			"key": "access_key_type",
+			"value": ""
+		}
+	]
+}

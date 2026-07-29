@@ -1,0 +1,30 @@
+# Git Commit Rules
+⚠️ **CRITICAL: NEVER AUTO-COMMIT CODE**
+- NEVER use `git commit` automatically
+- Only use `git add` to stage changes
+- Always ask user permission before committing
+- Let the user decide when and how to commit
+
+# shadcn instructions
+
+Use the latest version of Shadcn to install new components, like this command to add a button component:
+
+```bash
+npx shadcn@latest add button
+```
+
+- The application content should be in Vietnamese - harcoded, no i18n.
+- Thêm comment giải thích logic chính của đoạn code.
+- Ưu tiên code ngắn gọn, dễ hiểu, tuân thủ clean architecture.
+- Nếu có nhiều cách giải quyết, hãy ưu tiên cách đơn giản nhất và giải thích ngắn gọn tại sao chọn cách đó.
+- Sử dụng pattern MVVM để tạo logic liên quan đến page/store/logic/api.
+- Áp dụng OOP để tổ chức code.
+- Sử dụng React.memo cho functional component nhận props để tránh render lại khi props không đổi.
+- Sử dụng useCallback để memoize function truyền xuống component con, tránh tạo function mới mỗi lần render.
+- Sử dụng useMemo để memoize giá trị tính toán phức tạp hoặc phụ thuộc nhiều state/props.
+- Dọn dẹp side effect trong useEffect để tránh memory leak.
+- Tránh khai báo inline function/object/array trong JSX, dùng useCallback/useMemo nếu cần.
+- Sử dụng key ổn định, duy nhất cho list.
+- Không để lại console.log, code debug trong production.
+- Chỉ import phần cần thiết của thư viện, tránh import toàn bộ.
+- Ưu tiên sử dụng component của shardcn nếu shardcn hỗ trợ.

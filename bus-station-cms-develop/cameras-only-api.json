@@ -1,0 +1,640 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Cameras API",
+    "description": "API endpoints for camera management",
+    "version": "1.0.0"
+  },
+  "servers": [],
+  "paths": {
+    "/api/v1/devices/cameras": {
+      "post": {
+        "operationId": "CameraController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCameraDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Camera created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new camera",
+        "tags": [
+          "Cameras"
+        ]
+      },
+      "get": {
+        "operationId": "CameraController_findAll",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search term for camera name",
+            "schema": {
+              "example": "Camera 213",
+              "type": "string"
+            }
+          },
+          {
+            "name": "brand",
+            "required": false,
+            "in": "query",
+            "description": "Filter by camera brand",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hikvision",
+                "dahua",
+                "axis",
+                "uniview",
+                "bosch",
+                "samsung"
+              ]
+            }
+          },
+          {
+            "name": "device_area_id",
+            "required": false,
+            "in": "query",
+            "description": "Filter by device area ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "is_active",
+            "required": false,
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "is_streaming",
+            "required": false,
+            "in": "query",
+            "description": "Filter by streaming status",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of cameras",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cameras": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Camera"
+                      }
+                    },
+                    "total": {
+                      "type": "number"
+                    },
+                    "page": {
+                      "type": "number"
+                    },
+                    "limit": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all cameras with filtering and pagination",
+        "tags": [
+          "Cameras"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}": {
+      "get": {
+        "operationId": "CameraController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Camera found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a camera by ID",
+        "tags": [
+          "Cameras"
+        ]
+      },
+      "patch": {
+        "operationId": "CameraController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCameraDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Camera updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Camera"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a camera",
+        "tags": [
+          "Cameras"
+        ]
+      },
+      "delete": {
+        "operationId": "CameraController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Camera deleted successfully"
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a camera",
+        "tags": [
+          "Cameras"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/device-area/{deviceAreaId}": {
+      "get": {
+        "operationId": "CameraController_findByDeviceArea",
+        "parameters": [
+          {
+            "name": "deviceAreaId",
+            "required": true,
+            "in": "path",
+            "description": "Device area ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cameras in device area",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Camera"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get cameras by device area",
+        "tags": [
+          "Cameras"
+        ]
+      }
+    },
+    "/api/v1/devices/cameras/{id}/test-connection": {
+      "post": {
+        "operationId": "CameraController_testConnection",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Camera ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Connection test result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "isConnected": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camera not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Test camera connection",
+        "tags": [
+          "Cameras"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "JWT-auth": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "JWT",
+        "description": "Enter JWT token",
+        "in": "header"
+      },
+      "api-key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "API key for service-to-service communication"
+      }
+    },
+    "schemas": {
+      "Camera": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the camera"
+          },
+          "name": {
+            "type": "string",
+            "description": "Camera name",
+            "example": "Camera 213"
+          },
+          "ip": {
+            "type": "string",
+            "description": "Camera IP address",
+            "example": "192.168.1.213"
+          },
+          "port": {
+            "type": "number",
+            "description": "Camera port number",
+            "example": 554,
+            "default": 554
+          },
+          "username": {
+            "type": "string",
+            "description": "Username for camera authentication",
+            "example": "admin"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for camera authentication"
+          },
+          "path": {
+            "type": "string",
+            "description": "RTSP stream path",
+            "example": "/stream"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Camera brand",
+            "enum": [
+              "hikvision",
+              "dahua",
+              "axis",
+              "uniview",
+              "bosch",
+              "samsung"
+            ],
+            "example": "hikvision"
+          },
+          "device_area_id": {
+            "type": "string",
+            "description": "Device area ID where camera is located"
+          },
+          "model": {
+            "type": "string",
+            "description": "Camera model information"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Camera resolution",
+            "example": "1920x1080"
+          },
+          "frame_rate": {
+            "type": "number",
+            "description": "Camera frame rate",
+            "example": 30
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the camera is active",
+            "default": true
+          },
+          "is_streaming": {
+            "type": "boolean",
+            "description": "Whether the camera is currently streaming"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Creation timestamp"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Last update timestamp"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "ip",
+          "port",
+          "username",
+          "password",
+          "path",
+          "brand",
+          "is_active",
+          "is_streaming",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "CreateCameraDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Camera name",
+            "example": "Camera 213"
+          },
+          "ip": {
+            "type": "string",
+            "description": "Camera IP address",
+            "example": "192.168.1.213"
+          },
+          "port": {
+            "type": "number",
+            "description": "Camera port number",
+            "example": 554,
+            "default": 554
+          },
+          "username": {
+            "type": "string",
+            "description": "Username for camera authentication",
+            "example": "admin"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for camera authentication"
+          },
+          "path": {
+            "type": "string",
+            "description": "RTSP stream path",
+            "example": "/stream"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Camera brand",
+            "enum": [
+              "hikvision",
+              "dahua",
+              "axis",
+              "uniview",
+              "bosch",
+              "samsung"
+            ],
+            "example": "hikvision",
+            "default": "hikvision"
+          },
+          "device_area_id": {
+            "type": "string",
+            "description": "Device area ID where camera is located"
+          },
+          "model": {
+            "type": "string",
+            "description": "Camera model information"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Camera resolution",
+            "example": "1920x1080"
+          },
+          "frame_rate": {
+            "type": "number",
+            "description": "Camera frame rate",
+            "example": 30
+          }
+        },
+        "required": [
+          "name",
+          "ip",
+          "username",
+          "password",
+          "path"
+        ]
+      },
+      "UpdateCameraDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Camera name",
+            "example": "Camera 213"
+          },
+          "ip": {
+            "type": "string",
+            "description": "Camera IP address",
+            "example": "192.168.1.213"
+          },
+          "port": {
+            "type": "number",
+            "description": "Camera port number",
+            "example": 554,
+            "default": 554
+          },
+          "username": {
+            "type": "string",
+            "description": "Username for camera authentication",
+            "example": "admin"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for camera authentication"
+          },
+          "path": {
+            "type": "string",
+            "description": "RTSP stream path",
+            "example": "/stream"
+          },
+          "brand": {
+            "type": "string",
+            "description": "Camera brand",
+            "enum": [
+              "hikvision",
+              "dahua",
+              "axis",
+              "uniview",
+              "bosch",
+              "samsung"
+            ],
+            "example": "hikvision",
+            "default": "hikvision"
+          },
+          "device_area_id": {
+            "type": "string",
+            "description": "Device area ID where camera is located"
+          },
+          "model": {
+            "type": "string",
+            "description": "Camera model information"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Camera resolution",
+            "example": "1920x1080"
+          },
+          "frame_rate": {
+            "type": "number",
+            "description": "Camera frame rate",
+            "example": 30
+          }
+        }
+      }
+    }
+  }
+}
